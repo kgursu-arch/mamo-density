@@ -23,5 +23,7 @@
   "best_val_loss": 0.45207130908966064,
   "torch": "2.11.0+cu128",
   "device": "cuda",
-  "train_seconds": 20.1
+  "train_seconds": 20.1,
+  "checkpoint_sha256": "5f88dfab494e0ce70c325ba1063c02158cc168dff7bb8268e7079fbd13de8dec",
+  "checkpoint_path": "outputs/checkpoints/resnet18_best.pt (git-ignored)"
 }
