@@ -60,6 +60,20 @@ venv\Scripts\python -c "import torch; print(torch.__version__, torch.version.cud
 | 9 | `venv\Scripts\python src\run_vlm.py` | **Runs once on test.** `outputs/vlm_test/single.jsonl`, `gray.jsonl`, `pairs.jsonl`, `run_meta.json` |
 | 10 | `venv\Scripts\python src\analyze_task2.py` | `outputs/vlm_test/task2_results.json`, `task2_summary.md`, `task2_per_image.csv`, `task2_pairs.csv` |
 
+### Tests
+
+```powershell
+venv\Scripts\python -m unittest discover -s tests -v
+```
+
+[`tests/test_prepare_labels.py`](tests/test_prepare_labels.py) feeds small fake CSV rows through the label-cleaning code and checks the outcome for each case:
+- missing, invalid or conflicting density;
+- an image ID that disagrees with the row's patient ID, train/test prefix, side or view;
+- multi-lesion de-duplication and MLO filtering;
+- the invariants of the committed `splits/split.csv`.
+
+These tests use only the standard library (`unittest`), so nothing extra is installed.
+
 Steps 5 and 9 refuse to overwrite existing test outputs. Re-running them needs `--force` and an entry in `DEVIATIONS.md`.
 
 The frozen Task 2 settings (prompts with SHA-256, decoding, image size, parser, `PRIMARY_PARSE = "strict"`) are in [`src/vlm_config.py`](src/vlm_config.py).
