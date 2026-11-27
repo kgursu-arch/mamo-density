@@ -61,7 +61,9 @@ Repository: https://github.com/kgursu-arch/mamo-density (commit [[TBD: final has
 - lower: **16/20** (11 clearly legible)
 - higher: **8/20** (5 clearly legible)
 
-This is a single visual count at 512 px and partly subjective. One possible cause is per-image normalization: bright dense tissue raises the upper clip, so labels look dimmer in dense breasts. The text difference may therefore be partly a preprocessing side effect. Either way, it is a potential shortcut. Film edges or frames are visible in most images.
+This is a single visual count at 512 px and partly subjective. It is a potential shortcut.
+
+*Unverified hypothesis (not tested):* per-image normalization may contribute, because bright dense tissue raises the upper clip and labels then look dimmer in dense breasts. If so, the text difference would be partly a preprocessing side effect. Film edges or frames are visible in most images.
 
 ## 3. Task 1: CNN baseline
 
@@ -82,7 +84,7 @@ This is a single visual count at 512 px and partly subjective. One possible caus
 | Epochs | 30 |
 | Seed | 42 |
 | Augmentation | horizontal flip only. Laterality does not change density; brightness and contrast augmentations were avoided because density is an intensity property. |
-| Model selection | checkpoint with the best validation balanced accuracy (epoch [[TBD]], val balanced accuracy [[TBD]], val AUROC [[TBD]]) |
+| Model selection | checkpoint with the best validation balanced accuracy (epoch 25 of 30, val balanced accuracy 0.828, val AUROC 0.881; val recall lower 0.88, higher 0.78). Val balanced accuracy fluctuated between 0.74 and 0.83 across epochs 2–30 (115 images), so the selected maximum is optimistic. Val AUROC rose steadily (0.80 to 0.88) with no sign of overfitting. |
 | Decision threshold | fixed at 0.5 (not tuned on validation) |
 
 **Test protocol.** The test set was evaluated once (`src/eval_cnn.py` refuses to run again). 95% CIs come from 1000 image-level bootstrap resamples (seed 42).

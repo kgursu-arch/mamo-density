@@ -1,0 +1,27 @@
+{
+  "epochs": 30,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "seed": 42,
+  "no_hflip": false,
+  "out_dir": "C:\\projects\\mamo-density\\outputs",
+  "allow_partial": false,
+  "model": "resnet18 IMAGENET1K_V1, backbone frozen (eval mode), new fc 512->2",
+  "trainable_params": 1026,
+  "class_weights": {
+    "lower": 0.7633333206176758,
+    "higher": 1.4493670463562012
+  },
+  "augmentation": "horizontal flip p=0.5 (train only)",
+  "threshold": 0.5,
+  "selection": "max val balanced accuracy, tie -> lower val loss",
+  "n_train": 458,
+  "n_val": 115,
+  "best_epoch": 25,
+  "best_val_bal_acc": 0.8275,
+  "best_val_loss": 0.45207130908966064,
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "train_seconds": 20.1
+}

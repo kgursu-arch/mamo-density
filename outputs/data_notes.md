@@ -49,7 +49,7 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
   | Yüksek (3–4) | **8/20** | 5/20 |
 
 - **Yorum:** fark büyük (yaklaşık 2 kat). Model yazının varlığını ya da görünürlüğünü yoğunluk yerine kısayol olarak kullanabilir. Raporda "olası kısayol" olarak tartışılacak; kırpma yapılmıyor.
-- **Olası mekanizma** (doğrulanmadı): normalizasyon her görüntüde ayrı yapılıyor. Yoğun memede en parlak dokular üst sınırı yükseltiyor ve yazı görece sönük kalıyor; yağlı memede yazı daha parlak görünüyor. Yani bu fark kısmen ön işlemenin bir yan etkisi olabilir.
+- **Doğrulanmamış hipotez** (test edilmedi): normalizasyon her görüntüde ayrı yapılıyor. Yoğun memede en parlak dokular üst sınırı yükseltiyor ve yazı görece sönük kalıyor; yağlı memede yazı daha parlak görünüyor. Yani bu fark kısmen ön işlemenin bir yan etkisi olabilir.
 - **Sınırlılık:** sayımı tek kişi (Claude), görsel olarak ve 512 piksele küçültülmüş görüntüde yaptı. Soluk yazılarda sayım öznel. Kesin değil, bir gösterge.
 
 ## Ön işleme kararı: doygun pikseller (elle yazıldı, 2026-11-27, model eğitilmeden önce)
