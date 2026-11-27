@@ -1,0 +1,10 @@
+split,class,images,participants
+train,lower (1-2),300,284
+train,higher (3-4),158,156
+train,total,458,440
+val,lower (1-2),75,71
+val,higher (3-4),40,39
+val,total,115,110
+test,lower (1-2),95,92
+test,higher (3-4),75,70
+test,total,170,162

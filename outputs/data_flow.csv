@@ -1,0 +1,3 @@
+source,raw_rows,raw_images,raw_rows_view_vs_id_mismatch,cc_rows,cc_images,excluded_inconsistent,excluded_missing,excluded_invalid,excluded_conflicting,after_label_filter,excluded_overlap,final
+train,1318,1231,0,607,573,0,0,0,0,573,0,573
+test,378,361,0,177,170,0,0,0,0,170,0,170
