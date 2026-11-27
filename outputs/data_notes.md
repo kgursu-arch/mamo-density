@@ -39,6 +39,39 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Taraf ile etiket arasında ilişki yok: sol memede yüksek oranı %37, sağda %36 (split.csv).
 - Normalizasyon uyarısı: 25/107 görüntüde piksellerin %0.5'ten fazlası doygun. Bu görüntülerde p99.5 = 65535, yani kırpma fiilen min-max'a dönüyor.
 
+## Test hata notları (elle yazıldı, 2026-11-27, test değerlendirmesinden sonra; modelde ya da protokolde hiçbir değişiklik yapılmadı)
+
+**CNN, `outputs/errors/`: sınıf başına en emin olunan 2 hata**
+
+| Görüntü | Gerçek | p(high) | Gözlem |
+|---|---|---|---|
+| P_00662_LEFT_CC | d=2 | 0.93 | Dağınık, benekli fibroglandüler doku; görünüşte yoğun, 2/3 sınırında. Sağ üstte soluk "Lcc" yazısı, altta parlak film kenarı. |
+| P_01351_LEFT_CC | d=2 | 0.92 | Meme ucu çevresinde parlak doku bandı. "CC" yazısı okunuyor, solda (göğüs duvarı tarafı) güçlü beyaz film kenarı. Sınır vakası. |
+| P_01534_RIGHT_CC | d=3 | 0.05 | Bütün meme düzgün orta griye yakın, ince dağınık lifler var, yazı yok. Görüntü başına normalizasyon dokuyu düzleştirmiş olabilir. |
+| P_01322_RIGHT_CC | d=4 | 0.16 | Gri zemin üzerinde belirgin damar ve lifler; görsel olarak az yoğun görünüyor (etiket gürültüsü olabilir). Sağ üstte metal işaretleyici, yazı yok. |
+
+- **Yazı kısayolu açısından:** 2 FP'de yazı ya da işaret var, 2 FN'de yok. Kısayol yazıyı *düşük* sınıfla ilişkilendirir, oysa bu hatalar ters yönde. Yani bu dört hata yazı kısayoluyla açıklanmıyor.
+- **Asıl örüntü:** hataların hepsi 2/3 sınırında ya da doku dağılımı belirsiz vakalar.
+
+**VLM / CNN, `outputs/vlm_test/failures_panel.png`**
+
+- **P_00951 (d=1) ve P_01787 (d=1):** CNN doğru (p=0.01), VLM HIGHER dedi.
+  - Yağlı meme, normalizasyondan sonra bütünüyle açık gri görünüyor. VLM "parlak = yoğun" yorumu yapıyor olabilir.
+  - İkisinde de "LCC" yazısı var.
+- **P_01716 (d=3):** 40 görüntüde VLM'in **tek** LOWER cevabı ve yanlış; CNN doğru (0.85).
+  - Sağ üstte büyük tarih/etiket şeridi ("NOV") var. Tek vaka olduğu için yorum yapılamaz.
+- **P_00544, P_00636 (d=2):** CNN de VLM de yanlış (HIGHER). Heterojen fibroglandüler doku, 2/3 sınırında.
+- **P_01257 (d=2):** ikisi de yanlış; CNN 0.54, eşiğin hemen üstünde. Büyük "R" işareti ve yazılı etiket şeridi var, meme homojen ve parlak.
+- **P_00837 (d=4):** CNN yanlış (0.30), VLM HIGHER dediği için doğru. Küçük meme, merkezde parlak yoğun doku.
+- **P_01322 (d=4):** CNN yanlış (0.16), VLM doğru. VLM'in buradaki "doğru" cevapları büyük olasılıkla neredeyse her görüntüye HIGHER demesinden geliyor (39/40); görüntüye bakarak verildiğini gösterecek bir işaret yok.
+
+**Genel**
+
+- VLM 40 görüntünün 39'una HIGHER dedi; gri görüntüye ise 40/40 UNSURE.
+  - Yani "kanıt yok" durumunu ayırt edebiliyor: gri görüntüde kesin cevap vermiyor.
+  - Ama gerçek mamogramlar arasında ayrım yapmıyor.
+- Çift testinde 30/31 geçerli A/B cevabı "B" oldu; 9 çalıştırma MALFORMED (açıklama yazıp kesildi).
+
 ## Yazı/etiket sayımı: inspect_text_40 (elle sayıldı, 2026-11-27, yalnızca train+val, seed 42, sınıf başına 20)
 
 - **Sayım kuralı:** 512'lik grid'de harf ya da rakam olarak okunabilen her film yazısı sayıldı ("RCC", "LCC", "R", rakamlar, el yazısı etiketler). Okunamayan küçük lekeler ve üçgen işaretler sayılmadı. "Net" ve "soluk ama okunabilir" ayrıca not edildi.
