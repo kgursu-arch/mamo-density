@@ -1,0 +1,10 @@
+===== single =====
+<|im_start|>user
+<|vision_start|><|image_pad|><|vision_end|>Based only on this mammogram, classify the overall breast tissue density. Return exactly one label: LOWER_DENSITY, HIGHER_DENSITY, or UNSURE.<|im_end|>
+<|im_start|>assistant
+
+===== pair =====
+<|im_start|>user
+Mammogram A:<|vision_start|><|image_pad|><|vision_end|>Mammogram B:<|vision_start|><|image_pad|><|vision_end|>Which mammogram shows greater overall breast tissue density? Return A, B, or UNSURE.<|im_end|>
+<|im_start|>assistant
+
