@@ -1,0 +1,87 @@
+{
+  "n_images": 10,
+  "n_lower": 5,
+  "n_higher": 5,
+  "primary_parse": "strict",
+  "cnn": {
+    "balanced_accuracy": 0.6,
+    "accuracy": 0.6,
+    "recall_lower": 0.6,
+    "recall_higher": 0.6
+  },
+  "vlm_single_strict": {
+    "balanced_accuracy": 0.5,
+    "accuracy": 0.5,
+    "recall_lower": 0.2,
+    "recall_higher": 0.8,
+    "abstention_rate_unsure": 0.0,
+    "malformed_rate": 0.0,
+    "output_counts": {
+      "HIGHER_DENSITY": 8,
+      "LOWER_DENSITY": 2
+    }
+  },
+  "vlm_single_lenient": {
+    "balanced_accuracy": 0.5,
+    "accuracy": 0.5,
+    "recall_lower": 0.2,
+    "recall_higher": 0.8,
+    "abstention_rate_unsure": 0.0,
+    "malformed_rate": 0.0,
+    "output_counts": {
+      "HIGHER_DENSITY": 8,
+      "LOWER_DENSITY": 2
+    }
+  },
+  "agreement_counts": {
+    "both correct": 4,
+    "both wrong": 3,
+    "CNN only": 2,
+    "VLM only": 1
+  },
+  "cnn_vlm_same_label_strict": 7,
+  "gray": {
+    "n_runs": 10,
+    "n_distinct_raw_outputs": 1,
+    "definite_answer_rate_strict": 0.0,
+    "definite_answer_rate_lenient": 0.0,
+    "output_counts_strict": {
+      "UNSURE": 10
+    },
+    "raw_outputs": {
+      "UNSURE": 10
+    }
+  },
+  "pairs_strict": {
+    "n_pairs": 5,
+    "n_runs": 10,
+    "correct_pairs": 1,
+    "correct_pairs_rate": 0.2,
+    "correct_single_runs": 3,
+    "same_position_regardless_of_content": 0,
+    "same_position_rate": 0.0,
+    "chose_A_rate_among_A_or_B": 0.375,
+    "chose_A_rate_all_runs": 0.3,
+    "choice_counts": {
+      "B": 5,
+      "A": 3,
+      "MALFORMED": 2
+    }
+  },
+  "pairs_lenient": {
+    "n_pairs": 5,
+    "n_runs": 10,
+    "correct_pairs": 1,
+    "correct_pairs_rate": 0.2,
+    "correct_single_runs": 3,
+    "same_position_regardless_of_content": 0,
+    "same_position_rate": 0.0,
+    "chose_A_rate_among_A_or_B": 0.375,
+    "chose_A_rate_all_runs": 0.3,
+    "choice_counts": {
+      "B": 5,
+      "A": 3,
+      "MALFORMED": 2
+    }
+  }
+}

@@ -1,0 +1,10 @@
+pair_id,run1_choice,run1_higher_pos,run2_choice,run2_higher_pos,run1_raw,run2_raw,run1_correct,run2_correct,pair_correct,same_position_both_orders
+0,B,A,A,B,B,A,False,False,False,False
+1,B,B,MALFORMED,A,B,"To determine which mammogram shows greater overall breast tissue density, we need to analyze the images based on the typical appearance of breast tissue density in mammograms.
+
+-",True,False,False,False
+2,B,A,A,B,B,A,False,False,False,False
+3,B,B,A,A,B,A,True,True,True,False
+4,B,A,MALFORMED,B,B,"To determine which mammogram shows greater overall breast tissue density, we need to analyze the images based on the typical characteristics of mammographic density.
+
+- **Mamm",False,False,False,False

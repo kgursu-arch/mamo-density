@@ -1,0 +1,11 @@
+eval_idx,image_id,participant_id,side,density,label
+0,Mass-Training_P_00009_RIGHT_CC,P_00009,RIGHT,3,1
+1,Mass-Training_P_00044_RIGHT_CC,P_00044,RIGHT,2,0
+2,Mass-Training_P_00217_LEFT_CC,P_00217,LEFT,3,1
+3,Mass-Training_P_00408_RIGHT_CC,P_00408,RIGHT,3,1
+4,Mass-Training_P_00417_RIGHT_CC,P_00417,RIGHT,3,1
+5,Mass-Training_P_00428_LEFT_CC,P_00428,LEFT,2,0
+6,Mass-Training_P_00462_LEFT_CC,P_00462,LEFT,2,0
+7,Mass-Training_P_00471_RIGHT_CC,P_00471,RIGHT,3,1
+8,Mass-Training_P_01048_RIGHT_CC,P_01048,RIGHT,2,0
+9,Mass-Training_P_01250_RIGHT_CC,P_01250,RIGHT,2,0

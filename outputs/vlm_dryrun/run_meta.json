@@ -1,0 +1,26 @@
+{
+  "mode": "dryrun_val",
+  "eval_csv": "outputs\\vlm_dryrun\\vlm_eval.csv",
+  "pairs_csv": "outputs\\vlm_dryrun\\pairs.csv",
+  "n_single": 10,
+  "n_gray": 10,
+  "n_pair_runs": 10,
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "gen_kwargs": {
+    "do_sample": false,
+    "max_new_tokens": 32,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "image_size": 512,
+  "single_prompt_sha256": "ee49641fa92b94ca2a0c7119bc7f2990afb814e7678ee493abb2c110733248ed",
+  "pair_prompt_sha256": "8a9c275f8334a99b5466d54dce85d7a0627190d0b107f1d712b1105f65b40ba1",
+  "primary_parse": "strict",
+  "transformers": "5.24.1",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "seconds_total": 33.0,
+  "started": "2026-11-27 14:48:57"
+}
