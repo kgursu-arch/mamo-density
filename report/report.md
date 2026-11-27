@@ -58,10 +58,10 @@ Repository: https://github.com/kgursu-arch/mamo-density (commit [[TBD: final has
 **Geometry.** The shorter side is padded with black to a centred square, so the aspect ratio is kept and the breast is not stretched. The square is then downsampled with area (BOX) averaging and cached as 8-bit PNG at **224×224** (CNN) and **512×512** (VLM). No cropping was done, so film labels and markers stay in the image.
 
 **Visual check.** Ten processed images (`outputs/inspect_10*.png`) showed correct polarity and padding with no stretching. A 40-image train+val sample (`outputs/inspect_text_40.png`) was used to count readable film text per class:
-- lower: [[TBD: x/20]]
-- higher: [[TBD: y/20]]
+- lower: **16/20** (11 clearly legible)
+- higher: **8/20** (5 clearly legible)
 
-Film edges or frames are visible in most images.
+This is a single visual count at 512 px and partly subjective. One possible cause is per-image normalization: bright dense tissue raises the upper clip, so labels look dimmer in dense breasts. The text difference may therefore be partly a preprocessing side effect. Either way, it is a potential shortcut. Film edges or frames are visible in most images.
 
 ## 3. Task 1: CNN baseline
 
@@ -154,7 +154,7 @@ Film edges or frames are visible in most images.
   - CNN test: n = 170. The bootstrap CIs are wide, and image-level resampling ignores the few participants with two images (170 images from 162 participants).
   - VLM: 40 images and 20 pairs. One image changes balanced accuracy by 2.5 points.
 - **Possible shortcuts.**
-  - Film text and laterality markers ([[TBD: x/20 vs y/20]] readable text in lower vs higher), film edges and digitizer differences were not removed. Either model may use them.
+  - Film text and laterality markers (readable text in 16/20 lower vs 8/20 higher train+val images), film edges and digitizer differences were not removed. Either model may use them.
   - Scanner identity is not in the DICOM headers, so it could not be checked.
 - **Single seed and single configuration.** No variance over training seeds. The threshold was fixed at 0.5.
 - **Resolution.**

@@ -39,6 +39,19 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Taraf ile etiket arasında ilişki yok: sol memede yüksek oranı %37, sağda %36 (split.csv).
 - Normalizasyon uyarısı: 25/107 görüntüde piksellerin %0.5'ten fazlası doygun. Bu görüntülerde p99.5 = 65535, yani kırpma fiilen min-max'a dönüyor.
 
+## Yazı/etiket sayımı: inspect_text_40 (elle sayıldı, 2026-11-27, yalnızca train+val, seed 42, sınıf başına 20)
+
+- **Sayım kuralı:** 512'lik grid'de harf ya da rakam olarak okunabilen her film yazısı sayıldı ("RCC", "LCC", "R", rakamlar, el yazısı etiketler). Okunamayan küçük lekeler ve üçgen işaretler sayılmadı. "Net" ve "soluk ama okunabilir" ayrıca not edildi.
+
+  | Sınıf | Okunabilir yazı (soluk dahil) | Yalnızca net okunan |
+  |---|---|---|
+  | Düşük (1–2) | **16/20** | 11/20 |
+  | Yüksek (3–4) | **8/20** | 5/20 |
+
+- **Yorum:** fark büyük (yaklaşık 2 kat). Model yazının varlığını ya da görünürlüğünü yoğunluk yerine kısayol olarak kullanabilir. Raporda "olası kısayol" olarak tartışılacak; kırpma yapılmıyor.
+- **Olası mekanizma** (doğrulanmadı): normalizasyon her görüntüde ayrı yapılıyor. Yoğun memede en parlak dokular üst sınırı yükseltiyor ve yazı görece sönük kalıyor; yağlı memede yazı daha parlak görünüyor. Yani bu fark kısmen ön işlemenin bir yan etkisi olabilir.
+- **Sınırlılık:** sayımı tek kişi (Claude), görsel olarak ve 512 piksele küçültülmüş görüntüde yaptı. Soluk yazılarda sayım öznel. Kesin değil, bir gösterge.
+
 ## Ön işleme kararı: doygun pikseller (elle yazıldı, 2026-11-27, model eğitilmeden önce)
 
 - **Karar:** p0.5 ve p99.5 yüzdelikleri artık doygun olmayan pikseller üzerinden hesaplanıyor (ham değer ≠ 2^BitsStored−1 = 65535). Doygun pikseller yine 1.0'a, yani beyaza kırpılıyor.
@@ -75,10 +88,10 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 <!-- BEGIN preprocess (auto-generated, do not edit) -->
 ## Auto: preprocess
 
-- Processed images: 399 / 743 (re-run as download completes).
-- PhotometricInterpretation: MONOCHROME2=399. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
-- BitsStored: 16=399.
-- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=399; SecondaryCaptureDeviceManufacturerModelName: MATLAB=399; ConversionType: WSD=399; Modality: MG=399.
+- Processed images: 573 / 743 (re-run as download completes).
+- PhotometricInterpretation: MONOCHROME2=573. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
+- BitsStored: 16=573.
+- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=573; SecondaryCaptureDeviceManufacturerModelName: MATLAB=573; ConversionType: WSD=573; Modality: MG=573.
 - Normalization: per-image percentile clip [0.5, 99.5] -> [0,1], percentiles computed on non-saturated pixels only (raw != 2^bits-1); saturated pixels still clip to white. Min-max was rejected because digitized films contain saturated labels/markers/film edges that would compress breast contrast. Trade-off: per-image stretching weakens absolute brightness differences between images.
 - Geometry: pad shorter side with black to a centered square (aspect ratio kept, no stretching), then area (BOX) downsampling. No cropping; film labels/markers are kept.
 - Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes 32x32-pixel patches as one visual token, so 224 gives only 7x7=49 tokens (too coarse for tissue texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). The uniform-gray control image uses the same 512x512 size.

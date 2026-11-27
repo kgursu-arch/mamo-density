@@ -398,180 +398,180 @@ Mass-Training_P_01297_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-
 Mass-Training_P_01301_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01301_RIGHT_CC\07-20-2016-DDSM-NA-54371\1.000000-full mammogram images-21475\1-1.dcm
 Mass-Training_P_01302_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01302_RIGHT_CC\07-20-2016-DDSM-NA-58196\1.000000-full mammogram images-95742\1-1.dcm
 Mass-Training_P_01304_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01304_RIGHT_CC\07-20-2016-DDSM-NA-04051\1.000000-full mammogram images-32286\1-1.dcm
-Mass-Training_P_01305_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01305_LEFT_CC\07-20-2016-DDSM-NA-66345\1.000000-full mammogram images-69142\1-1.dcm
-Mass-Training_P_01312_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01312_LEFT_CC\07-20-2016-DDSM-NA-91482\1.000000-full mammogram images-85682\1-1.dcm
-Mass-Training_P_01324_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01324_LEFT_CC\07-20-2016-DDSM-NA-74141\1.000000-full mammogram images-86822\1-1.dcm
-Mass-Training_P_01326_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01326_LEFT_CC\07-20-2016-DDSM-NA-64288\1.000000-full mammogram images-43300\1-1.dcm
-Mass-Training_P_01328_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01328_LEFT_CC\07-20-2016-DDSM-NA-11944\1.000000-full mammogram images-32330\1-1.dcm
-Mass-Training_P_01332_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01332_RIGHT_CC\07-20-2016-DDSM-NA-94727\1.000000-full mammogram images-88718\1-1.dcm
-Mass-Training_P_01340_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01340_LEFT_CC\07-20-2016-DDSM-NA-50004\1.000000-full mammogram images-15754\1-1.dcm
-Mass-Training_P_01343_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01343_LEFT_CC\07-20-2016-DDSM-NA-77595\1.000000-full mammogram images-13795\1-1.dcm
-Mass-Training_P_01350_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01350_RIGHT_CC\07-20-2016-DDSM-NA-38362\1.000000-full mammogram images-79515\1-1.dcm
-Mass-Training_P_01356_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01356_LEFT_CC\07-20-2016-DDSM-NA-84758\1.000000-full mammogram images-97462\1-1.dcm
-Mass-Training_P_01360_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01360_LEFT_CC\07-20-2016-DDSM-NA-29738\1.000000-full mammogram images-57496\1-1.dcm
-Mass-Training_P_01363_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01363_RIGHT_CC\07-20-2016-DDSM-NA-38655\1.000000-full mammogram images-19820\1-1.dcm
-Mass-Training_P_01364_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01364_LEFT_CC\07-20-2016-DDSM-NA-95494\1.000000-full mammogram images-56493\1-1.dcm
-Mass-Training_P_01371_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01371_RIGHT_CC\07-20-2016-DDSM-NA-17458\1.000000-full mammogram images-71460\1-1.dcm
-Mass-Training_P_01373_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01373_RIGHT_CC\07-20-2016-DDSM-NA-39518\1.000000-full mammogram images-85326\1-1.dcm
-Mass-Training_P_01374_RIGHT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01374_RIGHT_CC\07-20-2016-DDSM-NA-47064\1.000000-full mammogram images-35467\1-1.dcm
-Mass-Training_P_01379_LEFT_CC,too_new,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01379_LEFT_CC\07-20-2016-DDSM-NA-04044\1.000000-full mammogram images-21644\1-1.dcm
-Mass-Training_P_01382_LEFT_CC,missing,
-Mass-Training_P_01383_LEFT_CC,missing,
-Mass-Training_P_01386_LEFT_CC,missing,
-Mass-Training_P_01388_LEFT_CC,missing,
-Mass-Training_P_01389_RIGHT_CC,missing,
-Mass-Training_P_01391_LEFT_CC,missing,
-Mass-Training_P_01394_LEFT_CC,missing,
-Mass-Training_P_01394_RIGHT_CC,missing,
-Mass-Training_P_01398_LEFT_CC,missing,
-Mass-Training_P_01405_RIGHT_CC,missing,
-Mass-Training_P_01412_LEFT_CC,missing,
-Mass-Training_P_01413_RIGHT_CC,missing,
-Mass-Training_P_01418_RIGHT_CC,missing,
-Mass-Training_P_01423_RIGHT_CC,missing,
-Mass-Training_P_01426_RIGHT_CC,missing,
-Mass-Training_P_01433_LEFT_CC,missing,
-Mass-Training_P_01434_LEFT_CC,missing,
-Mass-Training_P_01439_LEFT_CC,missing,
-Mass-Training_P_01441_RIGHT_CC,missing,
-Mass-Training_P_01442_RIGHT_CC,missing,
-Mass-Training_P_01445_RIGHT_CC,missing,
-Mass-Training_P_01447_RIGHT_CC,missing,
-Mass-Training_P_01452_RIGHT_CC,missing,
-Mass-Training_P_01461_RIGHT_CC,missing,
-Mass-Training_P_01474_RIGHT_CC,missing,
-Mass-Training_P_01475_LEFT_CC,missing,
-Mass-Training_P_01481_RIGHT_CC,missing,
-Mass-Training_P_01482_RIGHT_CC,missing,
-Mass-Training_P_01485_LEFT_CC,missing,
-Mass-Training_P_01486_RIGHT_CC,missing,
-Mass-Training_P_01493_RIGHT_CC,missing,
-Mass-Training_P_01494_LEFT_CC,missing,
-Mass-Training_P_01499_RIGHT_CC,missing,
-Mass-Training_P_01501_RIGHT_CC,missing,
-Mass-Training_P_01503_LEFT_CC,missing,
-Mass-Training_P_01504_LEFT_CC,missing,
-Mass-Training_P_01506_LEFT_CC,missing,
-Mass-Training_P_01509_RIGHT_CC,missing,
-Mass-Training_P_01514_LEFT_CC,missing,
-Mass-Training_P_01516_RIGHT_CC,missing,
-Mass-Training_P_01529_RIGHT_CC,missing,
-Mass-Training_P_01532_LEFT_CC,missing,
-Mass-Training_P_01540_LEFT_CC,missing,
-Mass-Training_P_01543_RIGHT_CC,missing,
-Mass-Training_P_01544_RIGHT_CC,missing,
-Mass-Training_P_01556_LEFT_CC,missing,
-Mass-Training_P_01557_RIGHT_CC,missing,
-Mass-Training_P_01560_RIGHT_CC,missing,
-Mass-Training_P_01564_RIGHT_CC,missing,
-Mass-Training_P_01565_RIGHT_CC,missing,
-Mass-Training_P_01572_RIGHT_CC,missing,
-Mass-Training_P_01573_RIGHT_CC,missing,
-Mass-Training_P_01581_LEFT_CC,missing,
-Mass-Training_P_01589_LEFT_CC,missing,
-Mass-Training_P_01591_LEFT_CC,missing,
-Mass-Training_P_01593_LEFT_CC,missing,
-Mass-Training_P_01600_RIGHT_CC,missing,
-Mass-Training_P_01604_LEFT_CC,missing,
-Mass-Training_P_01608_RIGHT_CC,missing,
-Mass-Training_P_01611_RIGHT_CC,missing,
-Mass-Training_P_01612_LEFT_CC,missing,
-Mass-Training_P_01613_LEFT_CC,missing,
-Mass-Training_P_01619_LEFT_CC,missing,
-Mass-Training_P_01620_RIGHT_CC,missing,
-Mass-Training_P_01621_RIGHT_CC,missing,
-Mass-Training_P_01632_LEFT_CC,missing,
-Mass-Training_P_01632_RIGHT_CC,missing,
-Mass-Training_P_01633_RIGHT_CC,missing,
-Mass-Training_P_01634_LEFT_CC,missing,
-Mass-Training_P_01635_LEFT_CC,missing,
-Mass-Training_P_01635_RIGHT_CC,missing,
-Mass-Training_P_01638_RIGHT_CC,missing,
-Mass-Training_P_01641_LEFT_CC,missing,
-Mass-Training_P_01642_RIGHT_CC,missing,
-Mass-Training_P_01644_LEFT_CC,missing,
-Mass-Training_P_01644_RIGHT_CC,missing,
-Mass-Training_P_01646_LEFT_CC,missing,
-Mass-Training_P_01649_LEFT_CC,missing,
-Mass-Training_P_01650_LEFT_CC,missing,
-Mass-Training_P_01652_RIGHT_CC,missing,
-Mass-Training_P_01654_RIGHT_CC,missing,
-Mass-Training_P_01656_LEFT_CC,missing,
-Mass-Training_P_01663_RIGHT_CC,missing,
-Mass-Training_P_01668_LEFT_CC,missing,
-Mass-Training_P_01669_LEFT_CC,missing,
-Mass-Training_P_01671_LEFT_CC,missing,
-Mass-Training_P_01674_LEFT_CC,missing,
-Mass-Training_P_01675_RIGHT_CC,missing,
-Mass-Training_P_01682_LEFT_CC,missing,
-Mass-Training_P_01685_RIGHT_CC,missing,
-Mass-Training_P_01686_RIGHT_CC,missing,
-Mass-Training_P_01687_RIGHT_CC,missing,
-Mass-Training_P_01694_RIGHT_CC,missing,
-Mass-Training_P_01698_RIGHT_CC,missing,
-Mass-Training_P_01701_LEFT_CC,missing,
-Mass-Training_P_01702_RIGHT_CC,missing,
-Mass-Training_P_01710_LEFT_CC,missing,
-Mass-Training_P_01712_LEFT_CC,missing,
-Mass-Training_P_01712_RIGHT_CC,missing,
-Mass-Training_P_01714_RIGHT_CC,missing,
-Mass-Training_P_01715_RIGHT_CC,missing,
-Mass-Training_P_01717_LEFT_CC,missing,
-Mass-Training_P_01720_RIGHT_CC,missing,
-Mass-Training_P_01725_RIGHT_CC,missing,
-Mass-Training_P_01735_RIGHT_CC,missing,
-Mass-Training_P_01737_RIGHT_CC,missing,
-Mass-Training_P_01739_LEFT_CC,missing,
-Mass-Training_P_01739_RIGHT_CC,missing,
-Mass-Training_P_01749_LEFT_CC,missing,
-Mass-Training_P_01751_LEFT_CC,missing,
-Mass-Training_P_01753_RIGHT_CC,missing,
-Mass-Training_P_01754_RIGHT_CC,missing,
-Mass-Training_P_01755_RIGHT_CC,missing,
-Mass-Training_P_01757_RIGHT_CC,missing,
-Mass-Training_P_01761_LEFT_CC,missing,
-Mass-Training_P_01768_LEFT_CC,missing,
-Mass-Training_P_01776_RIGHT_CC,missing,
-Mass-Training_P_01780_LEFT_CC,missing,
-Mass-Training_P_01785_RIGHT_CC,missing,
-Mass-Training_P_01786_LEFT_CC,missing,
-Mass-Training_P_01788_RIGHT_CC,missing,
-Mass-Training_P_01790_LEFT_CC,missing,
-Mass-Training_P_01798_LEFT_CC,missing,
-Mass-Training_P_01799_LEFT_CC,missing,
-Mass-Training_P_01801_RIGHT_CC,missing,
-Mass-Training_P_01803_RIGHT_CC,missing,
-Mass-Training_P_01805_LEFT_CC,missing,
-Mass-Training_P_01814_RIGHT_CC,missing,
-Mass-Training_P_01816_LEFT_CC,missing,
-Mass-Training_P_01817_RIGHT_CC,missing,
-Mass-Training_P_01819_RIGHT_CC,missing,
-Mass-Training_P_01821_LEFT_CC,missing,
-Mass-Training_P_01822_LEFT_CC,missing,
-Mass-Training_P_01824_RIGHT_CC,missing,
-Mass-Training_P_01826_RIGHT_CC,missing,
-Mass-Training_P_01831_RIGHT_CC,missing,
-Mass-Training_P_01841_RIGHT_CC,missing,
-Mass-Training_P_01848_RIGHT_CC,missing,
-Mass-Training_P_01849_RIGHT_CC,missing,
-Mass-Training_P_01850_RIGHT_CC,missing,
-Mass-Training_P_01853_LEFT_CC,missing,
-Mass-Training_P_01860_RIGHT_CC,missing,
-Mass-Training_P_01864_LEFT_CC,missing,
-Mass-Training_P_01866_RIGHT_CC,missing,
-Mass-Training_P_01876_LEFT_CC,missing,
-Mass-Training_P_01877_LEFT_CC,missing,
-Mass-Training_P_01878_RIGHT_CC,missing,
-Mass-Training_P_01883_LEFT_CC,missing,
-Mass-Training_P_01886_RIGHT_CC,missing,
-Mass-Training_P_01887_LEFT_CC,missing,
-Mass-Training_P_01889_RIGHT_CC,missing,
-Mass-Training_P_01908_LEFT_CC,missing,
-Mass-Training_P_01946_RIGHT_CC,missing,
-Mass-Training_P_01981_RIGHT_CC,missing,
-Mass-Training_P_02033_RIGHT_CC,missing,
-Mass-Training_P_02079_RIGHT_CC,missing,
-Mass-Training_P_02092_LEFT_CC,missing,
+Mass-Training_P_01305_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01305_LEFT_CC\07-20-2016-DDSM-NA-66345\1.000000-full mammogram images-69142\1-1.dcm
+Mass-Training_P_01312_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01312_LEFT_CC\07-20-2016-DDSM-NA-91482\1.000000-full mammogram images-85682\1-1.dcm
+Mass-Training_P_01324_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01324_LEFT_CC\07-20-2016-DDSM-NA-74141\1.000000-full mammogram images-86822\1-1.dcm
+Mass-Training_P_01326_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01326_LEFT_CC\07-20-2016-DDSM-NA-64288\1.000000-full mammogram images-43300\1-1.dcm
+Mass-Training_P_01328_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01328_LEFT_CC\07-20-2016-DDSM-NA-11944\1.000000-full mammogram images-32330\1-1.dcm
+Mass-Training_P_01332_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01332_RIGHT_CC\07-20-2016-DDSM-NA-94727\1.000000-full mammogram images-88718\1-1.dcm
+Mass-Training_P_01340_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01340_LEFT_CC\07-20-2016-DDSM-NA-50004\1.000000-full mammogram images-15754\1-1.dcm
+Mass-Training_P_01343_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01343_LEFT_CC\07-20-2016-DDSM-NA-77595\1.000000-full mammogram images-13795\1-1.dcm
+Mass-Training_P_01350_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01350_RIGHT_CC\07-20-2016-DDSM-NA-38362\1.000000-full mammogram images-79515\1-1.dcm
+Mass-Training_P_01356_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01356_LEFT_CC\07-20-2016-DDSM-NA-84758\1.000000-full mammogram images-97462\1-1.dcm
+Mass-Training_P_01360_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01360_LEFT_CC\07-20-2016-DDSM-NA-29738\1.000000-full mammogram images-57496\1-1.dcm
+Mass-Training_P_01363_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01363_RIGHT_CC\07-20-2016-DDSM-NA-38655\1.000000-full mammogram images-19820\1-1.dcm
+Mass-Training_P_01364_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01364_LEFT_CC\07-20-2016-DDSM-NA-95494\1.000000-full mammogram images-56493\1-1.dcm
+Mass-Training_P_01371_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01371_RIGHT_CC\07-20-2016-DDSM-NA-17458\1.000000-full mammogram images-71460\1-1.dcm
+Mass-Training_P_01373_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01373_RIGHT_CC\07-20-2016-DDSM-NA-39518\1.000000-full mammogram images-85326\1-1.dcm
+Mass-Training_P_01374_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01374_RIGHT_CC\07-20-2016-DDSM-NA-47064\1.000000-full mammogram images-35467\1-1.dcm
+Mass-Training_P_01379_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01379_LEFT_CC\07-20-2016-DDSM-NA-04044\1.000000-full mammogram images-21644\1-1.dcm
+Mass-Training_P_01382_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01382_LEFT_CC\07-20-2016-DDSM-NA-51312\1.000000-full mammogram images-91454\1-1.dcm
+Mass-Training_P_01383_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01383_LEFT_CC\07-20-2016-DDSM-NA-40706\1.000000-full mammogram images-10639\1-1.dcm
+Mass-Training_P_01386_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01386_LEFT_CC\07-20-2016-DDSM-NA-69252\1.000000-full mammogram images-77443\1-1.dcm
+Mass-Training_P_01388_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01388_LEFT_CC\07-20-2016-DDSM-NA-29459\1.000000-full mammogram images-55961\1-1.dcm
+Mass-Training_P_01389_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01389_RIGHT_CC\07-20-2016-DDSM-NA-32940\1.000000-full mammogram images-16052\1-1.dcm
+Mass-Training_P_01391_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01391_LEFT_CC\07-20-2016-DDSM-NA-56878\1.000000-full mammogram images-00511\1-1.dcm
+Mass-Training_P_01394_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01394_LEFT_CC\07-20-2016-DDSM-NA-57059\1.000000-full mammogram images-48791\1-1.dcm
+Mass-Training_P_01394_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01394_RIGHT_CC\07-20-2016-DDSM-NA-14583\1.000000-full mammogram images-77920\1-1.dcm
+Mass-Training_P_01398_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01398_LEFT_CC\07-20-2016-DDSM-NA-31843\1.000000-full mammogram images-64165\1-1.dcm
+Mass-Training_P_01405_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01405_RIGHT_CC\07-20-2016-DDSM-NA-49046\1.000000-full mammogram images-92492\1-1.dcm
+Mass-Training_P_01412_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01412_LEFT_CC\07-20-2016-DDSM-NA-28781\1.000000-full mammogram images-74331\1-1.dcm
+Mass-Training_P_01413_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01413_RIGHT_CC\07-20-2016-DDSM-NA-56832\1.000000-full mammogram images-47309\1-1.dcm
+Mass-Training_P_01418_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01418_RIGHT_CC\07-20-2016-DDSM-NA-83651\1.000000-full mammogram images-21061\1-1.dcm
+Mass-Training_P_01423_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01423_RIGHT_CC\07-20-2016-DDSM-NA-08077\1.000000-full mammogram images-15428\1-1.dcm
+Mass-Training_P_01426_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01426_RIGHT_CC\07-20-2016-DDSM-NA-03743\1.000000-full mammogram images-54386\1-1.dcm
+Mass-Training_P_01433_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01433_LEFT_CC\07-20-2016-DDSM-NA-60818\1.000000-full mammogram images-51601\1-1.dcm
+Mass-Training_P_01434_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01434_LEFT_CC\07-20-2016-DDSM-NA-35129\1.000000-full mammogram images-23421\1-1.dcm
+Mass-Training_P_01439_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01439_LEFT_CC\07-20-2016-DDSM-NA-16741\1.000000-full mammogram images-33592\1-1.dcm
+Mass-Training_P_01441_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01441_RIGHT_CC\07-20-2016-DDSM-NA-78834\1.000000-full mammogram images-84565\1-1.dcm
+Mass-Training_P_01442_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01442_RIGHT_CC\07-20-2016-DDSM-NA-31722\1.000000-full mammogram images-87227\1-1.dcm
+Mass-Training_P_01445_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01445_RIGHT_CC\07-20-2016-DDSM-NA-69918\1.000000-full mammogram images-65611\1-1.dcm
+Mass-Training_P_01447_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01447_RIGHT_CC\07-20-2016-DDSM-NA-73986\1.000000-full mammogram images-56072\1-1.dcm
+Mass-Training_P_01452_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01452_RIGHT_CC\07-20-2016-DDSM-NA-71325\1.000000-full mammogram images-36328\1-1.dcm
+Mass-Training_P_01461_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01461_RIGHT_CC\07-20-2016-DDSM-NA-29010\1.000000-full mammogram images-15260\1-1.dcm
+Mass-Training_P_01474_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01474_RIGHT_CC\07-20-2016-DDSM-NA-95173\1.000000-full mammogram images-65219\1-1.dcm
+Mass-Training_P_01475_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01475_LEFT_CC\07-20-2016-DDSM-NA-54868\1.000000-full mammogram images-69999\1-1.dcm
+Mass-Training_P_01481_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01481_RIGHT_CC\07-20-2016-DDSM-NA-95026\1.000000-full mammogram images-87950\1-1.dcm
+Mass-Training_P_01482_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01482_RIGHT_CC\07-20-2016-DDSM-NA-91914\1.000000-full mammogram images-50494\1-1.dcm
+Mass-Training_P_01485_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01485_LEFT_CC\07-20-2016-DDSM-NA-55770\1.000000-full mammogram images-73954\1-1.dcm
+Mass-Training_P_01486_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01486_RIGHT_CC\07-20-2016-DDSM-NA-20065\1.000000-full mammogram images-22438\1-1.dcm
+Mass-Training_P_01493_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01493_RIGHT_CC\07-20-2016-DDSM-NA-38329\1.000000-full mammogram images-00756\1-1.dcm
+Mass-Training_P_01494_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01494_LEFT_CC\07-20-2016-DDSM-NA-97598\1.000000-full mammogram images-97070\1-1.dcm
+Mass-Training_P_01499_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01499_RIGHT_CC\07-20-2016-DDSM-NA-94072\1.000000-full mammogram images-65077\1-1.dcm
+Mass-Training_P_01501_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01501_RIGHT_CC\07-20-2016-DDSM-NA-77223\1.000000-full mammogram images-36076\1-1.dcm
+Mass-Training_P_01503_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01503_LEFT_CC\07-20-2016-DDSM-NA-93756\1.000000-full mammogram images-18177\1-1.dcm
+Mass-Training_P_01504_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01504_LEFT_CC\07-20-2016-DDSM-NA-13542\1.000000-full mammogram images-29721\1-1.dcm
+Mass-Training_P_01506_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01506_LEFT_CC\07-20-2016-DDSM-NA-28927\1.000000-full mammogram images-76082\1-1.dcm
+Mass-Training_P_01509_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01509_RIGHT_CC\07-20-2016-DDSM-NA-14556\1.000000-full mammogram images-72485\1-1.dcm
+Mass-Training_P_01514_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01514_LEFT_CC\07-20-2016-DDSM-NA-56876\1.000000-full mammogram images-44316\1-1.dcm
+Mass-Training_P_01516_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01516_RIGHT_CC\07-20-2016-DDSM-NA-96733\1.000000-full mammogram images-76756\1-1.dcm
+Mass-Training_P_01529_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01529_RIGHT_CC\07-20-2016-DDSM-NA-73481\1.000000-full mammogram images-91946\1-1.dcm
+Mass-Training_P_01532_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01532_LEFT_CC\07-20-2016-DDSM-NA-13348\1.000000-full mammogram images-44586\1-1.dcm
+Mass-Training_P_01540_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01540_LEFT_CC\07-20-2016-DDSM-NA-65195\1.000000-full mammogram images-75792\1-1.dcm
+Mass-Training_P_01543_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01543_RIGHT_CC\07-20-2016-DDSM-NA-01932\1.000000-full mammogram images-56900\1-1.dcm
+Mass-Training_P_01544_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01544_RIGHT_CC\07-20-2016-DDSM-NA-13268\1.000000-full mammogram images-35887\1-1.dcm
+Mass-Training_P_01556_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01556_LEFT_CC\07-20-2016-DDSM-NA-82966\1.000000-full mammogram images-79790\1-1.dcm
+Mass-Training_P_01557_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01557_RIGHT_CC\07-20-2016-DDSM-NA-00822\1.000000-full mammogram images-67856\1-1.dcm
+Mass-Training_P_01560_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01560_RIGHT_CC\07-20-2016-DDSM-NA-40416\1.000000-full mammogram images-83859\1-1.dcm
+Mass-Training_P_01564_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01564_RIGHT_CC\07-20-2016-DDSM-NA-99819\1.000000-full mammogram images-12650\1-1.dcm
+Mass-Training_P_01565_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01565_RIGHT_CC\07-20-2016-DDSM-NA-76524\1.000000-full mammogram images-73443\1-1.dcm
+Mass-Training_P_01572_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01572_RIGHT_CC\07-20-2016-DDSM-NA-43681\1.000000-full mammogram images-33078\1-1.dcm
+Mass-Training_P_01573_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01573_RIGHT_CC\07-20-2016-DDSM-NA-80053\1.000000-full mammogram images-08234\1-1.dcm
+Mass-Training_P_01581_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01581_LEFT_CC\07-20-2016-DDSM-NA-54900\1.000000-full mammogram images-30034\1-1.dcm
+Mass-Training_P_01589_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01589_LEFT_CC\07-20-2016-DDSM-NA-14319\1.000000-full mammogram images-95887\1-1.dcm
+Mass-Training_P_01591_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01591_LEFT_CC\07-20-2016-DDSM-NA-85885\1.000000-full mammogram images-10184\1-1.dcm
+Mass-Training_P_01593_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01593_LEFT_CC\07-20-2016-DDSM-NA-85301\1.000000-full mammogram images-71445\1-1.dcm
+Mass-Training_P_01600_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01600_RIGHT_CC\07-20-2016-DDSM-NA-40743\1.000000-full mammogram images-66302\1-1.dcm
+Mass-Training_P_01604_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01604_LEFT_CC\07-20-2016-DDSM-NA-67744\1.000000-full mammogram images-44391\1-1.dcm
+Mass-Training_P_01608_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01608_RIGHT_CC\07-20-2016-DDSM-NA-71411\1.000000-full mammogram images-79548\1-1.dcm
+Mass-Training_P_01611_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01611_RIGHT_CC\07-20-2016-DDSM-NA-33311\1.000000-full mammogram images-16242\1-1.dcm
+Mass-Training_P_01612_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01612_LEFT_CC\07-20-2016-DDSM-NA-01526\1.000000-full mammogram images-58556\1-1.dcm
+Mass-Training_P_01613_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01613_LEFT_CC\07-20-2016-DDSM-NA-21806\1.000000-full mammogram images-65791\1-1.dcm
+Mass-Training_P_01619_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01619_LEFT_CC\07-20-2016-DDSM-NA-93704\1.000000-full mammogram images-92096\1-1.dcm
+Mass-Training_P_01620_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01620_RIGHT_CC\07-20-2016-DDSM-NA-46277\1.000000-full mammogram images-65012\1-1.dcm
+Mass-Training_P_01621_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01621_RIGHT_CC\07-20-2016-DDSM-NA-57866\1.000000-full mammogram images-65010\1-1.dcm
+Mass-Training_P_01632_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01632_LEFT_CC\07-20-2016-DDSM-NA-30568\1.000000-full mammogram images-26860\1-1.dcm
+Mass-Training_P_01632_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01632_RIGHT_CC\07-20-2016-DDSM-NA-38161\1.000000-full mammogram images-21682\1-1.dcm
+Mass-Training_P_01633_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01633_RIGHT_CC\07-20-2016-DDSM-NA-52923\1.000000-full mammogram images-82102\1-1.dcm
+Mass-Training_P_01634_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01634_LEFT_CC\07-20-2016-DDSM-NA-62033\1.000000-full mammogram images-85794\1-1.dcm
+Mass-Training_P_01635_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01635_LEFT_CC\07-20-2016-DDSM-NA-03214\1.000000-full mammogram images-35829\1-1.dcm
+Mass-Training_P_01635_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01635_RIGHT_CC\07-20-2016-DDSM-NA-51322\1.000000-full mammogram images-99918\1-1.dcm
+Mass-Training_P_01638_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01638_RIGHT_CC\07-20-2016-DDSM-NA-84017\1.000000-full mammogram images-97325\1-1.dcm
+Mass-Training_P_01641_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01641_LEFT_CC\07-20-2016-DDSM-NA-57361\1.000000-full mammogram images-22102\1-1.dcm
+Mass-Training_P_01642_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01642_RIGHT_CC\07-20-2016-DDSM-NA-42253\1.000000-full mammogram images-53782\1-1.dcm
+Mass-Training_P_01644_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01644_LEFT_CC\07-20-2016-DDSM-NA-50437\1.000000-full mammogram images-78860\1-1.dcm
+Mass-Training_P_01644_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01644_RIGHT_CC\07-20-2016-DDSM-NA-13764\1.000000-full mammogram images-35343\1-1.dcm
+Mass-Training_P_01646_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01646_LEFT_CC\07-20-2016-DDSM-NA-05043\1.000000-full mammogram images-26739\1-1.dcm
+Mass-Training_P_01649_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01649_LEFT_CC\07-20-2016-DDSM-NA-45150\1.000000-full mammogram images-74297\1-1.dcm
+Mass-Training_P_01650_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01650_LEFT_CC\07-20-2016-DDSM-NA-28170\1.000000-full mammogram images-90830\1-1.dcm
+Mass-Training_P_01652_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01652_RIGHT_CC\07-20-2016-DDSM-NA-30273\1.000000-full mammogram images-55326\1-1.dcm
+Mass-Training_P_01654_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01654_RIGHT_CC\07-20-2016-DDSM-NA-90373\1.000000-full mammogram images-04621\1-1.dcm
+Mass-Training_P_01656_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01656_LEFT_CC\07-20-2016-DDSM-NA-56813\1.000000-full mammogram images-45630\1-1.dcm
+Mass-Training_P_01663_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01663_RIGHT_CC\07-20-2016-DDSM-NA-97103\1.000000-full mammogram images-79006\1-1.dcm
+Mass-Training_P_01668_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01668_LEFT_CC\07-20-2016-DDSM-NA-38451\1.000000-full mammogram images-05023\1-1.dcm
+Mass-Training_P_01669_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01669_LEFT_CC\07-20-2016-DDSM-NA-68732\1.000000-full mammogram images-80465\1-1.dcm
+Mass-Training_P_01671_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01671_LEFT_CC\07-20-2016-DDSM-NA-82518\1.000000-full mammogram images-40008\1-1.dcm
+Mass-Training_P_01674_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01674_LEFT_CC\07-20-2016-DDSM-NA-62686\1.000000-full mammogram images-80283\1-1.dcm
+Mass-Training_P_01675_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01675_RIGHT_CC\07-20-2016-DDSM-NA-75081\1.000000-full mammogram images-31708\1-1.dcm
+Mass-Training_P_01682_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01682_LEFT_CC\07-20-2016-DDSM-NA-00077\1.000000-full mammogram images-65130\1-1.dcm
+Mass-Training_P_01685_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01685_RIGHT_CC\07-20-2016-DDSM-NA-47644\1.000000-full mammogram images-33059\1-1.dcm
+Mass-Training_P_01686_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01686_RIGHT_CC\07-20-2016-DDSM-NA-97599\1.000000-full mammogram images-14913\1-1.dcm
+Mass-Training_P_01687_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01687_RIGHT_CC\07-20-2016-DDSM-NA-54436\1.000000-full mammogram images-97097\1-1.dcm
+Mass-Training_P_01694_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01694_RIGHT_CC\07-20-2016-DDSM-NA-58435\1.000000-full mammogram images-69435\1-1.dcm
+Mass-Training_P_01698_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01698_RIGHT_CC\07-20-2016-DDSM-NA-16793\1.000000-full mammogram images-63675\1-1.dcm
+Mass-Training_P_01701_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01701_LEFT_CC\07-20-2016-DDSM-NA-41670\1.000000-full mammogram images-92548\1-1.dcm
+Mass-Training_P_01702_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01702_RIGHT_CC\07-20-2016-DDSM-NA-21764\1.000000-full mammogram images-55657\1-1.dcm
+Mass-Training_P_01710_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01710_LEFT_CC\07-20-2016-DDSM-NA-40376\1.000000-full mammogram images-17066\1-1.dcm
+Mass-Training_P_01712_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01712_LEFT_CC\07-20-2016-DDSM-NA-75760\1.000000-full mammogram images-88846\1-1.dcm
+Mass-Training_P_01712_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01712_RIGHT_CC\07-20-2016-DDSM-NA-45871\1.000000-full mammogram images-50889\1-1.dcm
+Mass-Training_P_01714_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01714_RIGHT_CC\07-20-2016-DDSM-NA-14472\1.000000-full mammogram images-38098\1-1.dcm
+Mass-Training_P_01715_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01715_RIGHT_CC\07-20-2016-DDSM-NA-05507\1.000000-full mammogram images-31627\1-1.dcm
+Mass-Training_P_01717_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01717_LEFT_CC\07-20-2016-DDSM-NA-83871\1.000000-full mammogram images-94767\1-1.dcm
+Mass-Training_P_01720_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01720_RIGHT_CC\07-20-2016-DDSM-NA-82718\1.000000-full mammogram images-32152\1-1.dcm
+Mass-Training_P_01725_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01725_RIGHT_CC\07-20-2016-DDSM-NA-68111\1.000000-full mammogram images-27765\1-1.dcm
+Mass-Training_P_01735_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01735_RIGHT_CC\07-20-2016-DDSM-NA-18034\1.000000-full mammogram images-01742\1-1.dcm
+Mass-Training_P_01737_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01737_RIGHT_CC\07-20-2016-DDSM-NA-28858\1.000000-full mammogram images-69225\1-1.dcm
+Mass-Training_P_01739_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01739_LEFT_CC\07-20-2016-DDSM-NA-92779\1.000000-full mammogram images-98092\1-1.dcm
+Mass-Training_P_01739_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01739_RIGHT_CC\07-20-2016-DDSM-NA-26922\1.000000-full mammogram images-40380\1-1.dcm
+Mass-Training_P_01749_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01749_LEFT_CC\07-20-2016-DDSM-NA-45622\1.000000-full mammogram images-56192\1-1.dcm
+Mass-Training_P_01751_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01751_LEFT_CC\07-20-2016-DDSM-NA-69007\1.000000-full mammogram images-44206\1-1.dcm
+Mass-Training_P_01753_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01753_RIGHT_CC\07-20-2016-DDSM-NA-62326\1.000000-full mammogram images-61949\1-1.dcm
+Mass-Training_P_01754_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01754_RIGHT_CC\07-20-2016-DDSM-NA-69669\1.000000-full mammogram images-14849\1-1.dcm
+Mass-Training_P_01755_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01755_RIGHT_CC\07-20-2016-DDSM-NA-47363\1.000000-full mammogram images-50579\1-1.dcm
+Mass-Training_P_01757_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01757_RIGHT_CC\07-20-2016-DDSM-NA-49500\1.000000-full mammogram images-99720\1-1.dcm
+Mass-Training_P_01761_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01761_LEFT_CC\07-20-2016-DDSM-NA-36476\1.000000-full mammogram images-43222\1-1.dcm
+Mass-Training_P_01768_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01768_LEFT_CC\07-20-2016-DDSM-NA-77842\1.000000-full mammogram images-01658\1-1.dcm
+Mass-Training_P_01776_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01776_RIGHT_CC\07-20-2016-DDSM-NA-34414\1.000000-full mammogram images-48945\1-1.dcm
+Mass-Training_P_01780_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01780_LEFT_CC\07-20-2016-DDSM-NA-01733\1.000000-full mammogram images-32117\1-1.dcm
+Mass-Training_P_01785_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01785_RIGHT_CC\07-20-2016-DDSM-NA-52101\1.000000-full mammogram images-73897\1-1.dcm
+Mass-Training_P_01786_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01786_LEFT_CC\07-20-2016-DDSM-NA-85702\1.000000-full mammogram images-07407\1-1.dcm
+Mass-Training_P_01788_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01788_RIGHT_CC\07-20-2016-DDSM-NA-96721\1.000000-full mammogram images-16309\1-1.dcm
+Mass-Training_P_01790_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01790_LEFT_CC\07-20-2016-DDSM-NA-98701\1.000000-full mammogram images-69645\1-1.dcm
+Mass-Training_P_01798_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01798_LEFT_CC\07-20-2016-DDSM-NA-78078\1.000000-full mammogram images-22096\1-1.dcm
+Mass-Training_P_01799_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01799_LEFT_CC\07-20-2016-DDSM-NA-60581\1.000000-full mammogram images-75503\1-1.dcm
+Mass-Training_P_01801_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01801_RIGHT_CC\07-20-2016-DDSM-NA-11775\1.000000-full mammogram images-38528\1-1.dcm
+Mass-Training_P_01803_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01803_RIGHT_CC\07-20-2016-DDSM-NA-28334\1.000000-full mammogram images-50055\1-1.dcm
+Mass-Training_P_01805_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01805_LEFT_CC\07-20-2016-DDSM-NA-36682\1.000000-full mammogram images-74079\1-1.dcm
+Mass-Training_P_01814_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01814_RIGHT_CC\07-20-2016-DDSM-NA-68839\1.000000-full mammogram images-76955\1-1.dcm
+Mass-Training_P_01816_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01816_LEFT_CC\07-20-2016-DDSM-NA-81201\1.000000-full mammogram images-05058\1-1.dcm
+Mass-Training_P_01817_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01817_RIGHT_CC\07-20-2016-DDSM-NA-04481\1.000000-full mammogram images-73397\1-1.dcm
+Mass-Training_P_01819_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01819_RIGHT_CC\07-20-2016-DDSM-NA-37375\1.000000-full mammogram images-55782\1-1.dcm
+Mass-Training_P_01821_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01821_LEFT_CC\07-20-2016-DDSM-NA-96886\1.000000-full mammogram images-07364\1-1.dcm
+Mass-Training_P_01822_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01822_LEFT_CC\07-20-2016-DDSM-NA-66308\1.000000-full mammogram images-23916\1-1.dcm
+Mass-Training_P_01824_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01824_RIGHT_CC\07-20-2016-DDSM-NA-59302\1.000000-full mammogram images-64459\1-1.dcm
+Mass-Training_P_01826_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01826_RIGHT_CC\07-20-2016-DDSM-NA-36179\1.000000-full mammogram images-67422\1-1.dcm
+Mass-Training_P_01831_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01831_RIGHT_CC\07-20-2016-DDSM-NA-40009\1.000000-full mammogram images-71383\1-1.dcm
+Mass-Training_P_01841_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01841_RIGHT_CC\07-20-2016-DDSM-NA-77254\1.000000-full mammogram images-87387\1-1.dcm
+Mass-Training_P_01848_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01848_RIGHT_CC\07-20-2016-DDSM-NA-13247\1.000000-full mammogram images-72594\1-1.dcm
+Mass-Training_P_01849_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01849_RIGHT_CC\07-20-2016-DDSM-NA-77588\1.000000-full mammogram images-81287\1-1.dcm
+Mass-Training_P_01850_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01850_RIGHT_CC\07-20-2016-DDSM-NA-35189\1.000000-full mammogram images-59282\1-1.dcm
+Mass-Training_P_01853_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01853_LEFT_CC\07-20-2016-DDSM-NA-19217\1.000000-full mammogram images-05116\1-1.dcm
+Mass-Training_P_01860_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01860_RIGHT_CC\07-20-2016-DDSM-NA-69131\1.000000-full mammogram images-98068\1-1.dcm
+Mass-Training_P_01864_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01864_LEFT_CC\07-20-2016-DDSM-NA-69121\1.000000-full mammogram images-17011\1-1.dcm
+Mass-Training_P_01866_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01866_RIGHT_CC\07-20-2016-DDSM-NA-82139\1.000000-full mammogram images-90979\1-1.dcm
+Mass-Training_P_01876_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01876_LEFT_CC\07-20-2016-DDSM-NA-44683\1.000000-full mammogram images-55437\1-1.dcm
+Mass-Training_P_01877_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01877_LEFT_CC\07-20-2016-DDSM-NA-98947\1.000000-full mammogram images-52276\1-1.dcm
+Mass-Training_P_01878_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01878_RIGHT_CC\07-20-2016-DDSM-NA-19551\1.000000-full mammogram images-89915\1-1.dcm
+Mass-Training_P_01883_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01883_LEFT_CC\07-20-2016-DDSM-NA-55434\1.000000-full mammogram images-42076\1-1.dcm
+Mass-Training_P_01886_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01886_RIGHT_CC\07-20-2016-DDSM-NA-04229\1.000000-full mammogram images-25726\1-1.dcm
+Mass-Training_P_01887_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01887_LEFT_CC\07-20-2016-DDSM-NA-60228\1.000000-full mammogram images-98521\1-1.dcm
+Mass-Training_P_01889_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01889_RIGHT_CC\07-20-2016-DDSM-NA-51519\1.000000-full mammogram images-76495\1-1.dcm
+Mass-Training_P_01908_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01908_LEFT_CC\07-20-2016-DDSM-NA-20296\1.000000-full mammogram images-39808\1-1.dcm
+Mass-Training_P_01946_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01946_RIGHT_CC\07-20-2016-DDSM-NA-27399\1.000000-full mammogram images-73645\1-1.dcm
+Mass-Training_P_01981_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_01981_RIGHT_CC\07-20-2016-DDSM-NA-94258\1.000000-full mammogram images-07312\1-1.dcm
+Mass-Training_P_02033_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_02033_RIGHT_CC\07-20-2016-DDSM-NA-73336\1.000000-full mammogram images-13869\1-1.dcm
+Mass-Training_P_02079_RIGHT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_02079_RIGHT_CC\07-20-2016-DDSM-NA-39196\1.000000-full mammogram images-39589\1-1.dcm
+Mass-Training_P_02092_LEFT_CC,matched,manifest-Egq0PU078220738724328010106\CBIS-DDSM\Mass-Training_P_02092_LEFT_CC\07-20-2016-DDSM-NA-80250\1.000000-full mammogram images-67422\1-1.dcm
 Mass-Test_P_00016_LEFT_CC,missing,
 Mass-Test_P_00017_LEFT_CC,missing,
 Mass-Test_P_00032_RIGHT_CC,missing,
