@@ -75,7 +75,9 @@ def process_one(path: Path) -> tuple[dict, dict[int, np.ndarray]]:
     inverted = pi == "MONOCHROME1"
     if inverted:
         arr = float(2 ** bits - 1) - arr
-    lo, hi = np.percentile(arr, [P_LO, P_HI])
+    # Percentiles ignore saturated pixels (raw == 2^bits-1: film edges/labels); those still clip to 1.0.
+    sat = ds.pixel_array == 2 ** bits - 1
+    lo, hi = np.percentile(arr[~sat] if (~sat).any() else arr, [P_LO, P_HI])
     if hi <= lo:
         raise ValueError(f"degenerate intensity range lo={lo} hi={hi}")
     img01 = np.clip((arr - lo) / (hi - lo), 0.0, 1.0)
@@ -169,9 +171,10 @@ def main() -> None:
             f"- PhotometricInterpretation: {pi_txt}. MONOCHROME1 images are inverted (2^BitsStored-1 - x).",
             f"- BitsStored: {bits_txt}.",
             f"- Device tags: {dev_txt}.",
-            f"- Normalization: per-image percentile clip [{P_LO}, {P_HI}] -> [0,1]. Min-max was rejected because "
-            "digitized films contain saturated labels/markers (raw max often = 2^bits-1) that would compress breast "
-            "contrast. Trade-off: per-image stretching weakens absolute brightness differences between images.",
+            f"- Normalization: per-image percentile clip [{P_LO}, {P_HI}] -> [0,1], percentiles computed on "
+            "non-saturated pixels only (raw != 2^bits-1); saturated pixels still clip to white. Min-max was rejected "
+            "because digitized films contain saturated labels/markers/film edges that would compress breast contrast. "
+            "Trade-off: per-image stretching weakens absolute brightness differences between images.",
             "- Geometry: pad shorter side with black to a centered square (aspect ratio kept, no stretching), "
             "then area (BOX) downsampling. No cropping; film labels/markers are kept.",
             "- Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes "

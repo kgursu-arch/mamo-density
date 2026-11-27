@@ -38,6 +38,17 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Film kenarları/çerçeve** (parlak beyaz şerit veya blok): 7/10. Kenar piksellerinin bir kısmı doygun (en parlak değerde kalmış).
 - Taraf ile etiket arasında ilişki yok: sol memede yüksek oranı %37, sağda %36 (split.csv).
 - Normalizasyon uyarısı: 25/107 görüntüde piksellerin %0.5'ten fazlası doygun. Bu görüntülerde p99.5 = 65535, yani kırpma fiilen min-max'a dönüyor.
+
+## Ön işleme kararı: doygun pikseller (elle yazıldı, 2026-11-27, model eğitilmeden önce)
+
+- **Karar:** p0.5 ve p99.5 yüzdelikleri artık doygun olmayan pikseller üzerinden hesaplanıyor (ham değer ≠ 2^BitsStored−1 = 65535). Doygun pikseller yine 1.0'a, yani beyaza kırpılıyor.
+- **Gerekçe:** film kenarları ve etiketler 65535'te doygun. Görüntünün %0.5'inden fazlası doygunsa üst sınır 65535'e kayıyor ve normalizasyon fiilen min-max'a dönüyor; meme dokusu daha dar bir gri aralığına sıkışıyor.
+- **Etki** (ilk 107 görüntü üzerinde ölçüldü):
+  - 25 görüntü etkilendi (12'si düşük, 13'ü yüksek yoğunluk, yani sınıflar arasında dengeli).
+  - Bu görüntülerde üst kesimin medyanı 65535'ten 51254'e indi.
+  - Memeye ait pikselleri yaklaşık seçmek için 224'lük PNG'de 10–250 arası değerler alındı. Bu piksellerde ortalama 114'ten 140'a, standart sapma 43'ten 52'ye çıktı, yani doku daha parlak ve kontrastı daha yüksek.
+  - Diğer görüntülerde üst kesim yalnızca küçük miktarlarda değişti.
+- **Neden DEVIATIONS'a yazılmadı:** karar model eğitilmeden ve test seti görülmeden önce verildi, yalnızca train/val görüntülerine bakılarak. Dondurulmuş bir protokolden sapma değil.
 - Cihaz etiketleri: Manufacturer ve ManufacturerModelName boş. Yalnızca dönüştürme yazılımı (MathWorks/MATLAB, ConversionType=WSD) kayıtlı; tarayıcı bilgisi DICOM'da yok. İşlenen 107 görüntünün hepsinde BitsStored=16.
 
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
@@ -52,11 +63,11 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 <!-- BEGIN preprocess (auto-generated, do not edit) -->
 ## Auto: preprocess
 
-- Processed images: 107 / 743 (re-run as download completes).
-- PhotometricInterpretation: MONOCHROME2=107. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
-- BitsStored: 16=107.
-- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=107; SecondaryCaptureDeviceManufacturerModelName: MATLAB=107; ConversionType: WSD=107; Modality: MG=107.
-- Normalization: per-image percentile clip [0.5, 99.5] -> [0,1]. Min-max was rejected because digitized films contain saturated labels/markers (raw max often = 2^bits-1) that would compress breast contrast. Trade-off: per-image stretching weakens absolute brightness differences between images.
+- Processed images: 135 / 743 (re-run as download completes).
+- PhotometricInterpretation: MONOCHROME2=135. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
+- BitsStored: 16=135.
+- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=135; SecondaryCaptureDeviceManufacturerModelName: MATLAB=135; ConversionType: WSD=135; Modality: MG=135.
+- Normalization: per-image percentile clip [0.5, 99.5] -> [0,1], percentiles computed on non-saturated pixels only (raw != 2^bits-1); saturated pixels still clip to white. Min-max was rejected because digitized films contain saturated labels/markers/film edges that would compress breast contrast. Trade-off: per-image stretching weakens absolute brightness differences between images.
 - Geometry: pad shorter side with black to a centered square (aspect ratio kept, no stretching), then area (BOX) downsampling. No cropping; film labels/markers are kept.
 - Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes 32x32-pixel patches as one visual token, so 224 gives only 7x7=49 tokens (too coarse for tissue texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). The uniform-gray control image uses the same 512x512 size.
 <!-- END preprocess -->
