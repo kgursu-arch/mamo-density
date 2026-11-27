@@ -63,10 +63,10 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 <!-- BEGIN preprocess (auto-generated, do not edit) -->
 ## Auto: preprocess
 
-- Processed images: 135 / 743 (re-run as download completes).
-- PhotometricInterpretation: MONOCHROME2=135. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
-- BitsStored: 16=135.
-- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=135; SecondaryCaptureDeviceManufacturerModelName: MATLAB=135; ConversionType: WSD=135; Modality: MG=135.
+- Processed images: 238 / 743 (re-run as download completes).
+- PhotometricInterpretation: MONOCHROME2=238. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
+- BitsStored: 16=238.
+- Device tags: SecondaryCaptureDeviceManufacturer: MathWorks=238; SecondaryCaptureDeviceManufacturerModelName: MATLAB=238; ConversionType: WSD=238; Modality: MG=238.
 - Normalization: per-image percentile clip [0.5, 99.5] -> [0,1], percentiles computed on non-saturated pixels only (raw != 2^bits-1); saturated pixels still clip to white. Min-max was rejected because digitized films contain saturated labels/markers/film edges that would compress breast contrast. Trade-off: per-image stretching weakens absolute brightness differences between images.
 - Geometry: pad shorter side with black to a centered square (aspect ratio kept, no stretching), then area (BOX) downsampling. No cropping; film labels/markers are kept.
 - Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes 32x32-pixel patches as one visual token, so 224 gives only 7x7=49 tokens (too coarse for tissue texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). The uniform-gray control image uses the same 512x512 size.
