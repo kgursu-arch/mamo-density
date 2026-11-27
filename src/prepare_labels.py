@@ -122,6 +122,20 @@ def process_source(split_name: str) -> tuple[pd.DataFrame, list[dict], dict]:
     return out, exclusions, flow
 
 
+def update_notes_section(path: Path, name: str, body: str) -> None:
+    """Replace only the <!-- BEGIN name --> ... <!-- END name --> block; keep everything else."""
+    begin, end = f"<!-- BEGIN {name} (auto-generated, do not edit) -->", f"<!-- END {name} -->"
+    block = f"{begin}\n## Auto: {name}\n\n{body}\n{end}"
+    text = path.read_text(encoding="utf-8") if path.exists() else "# Data notes\n"
+    if begin in text and end in text:
+        pre, rest = text.split(begin, 1)
+        post = rest.split(end, 1)[1]
+        text = pre + block + post
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
     SPLITS_DIR.mkdir(exist_ok=True)
     OUT_DIR.mkdir(exist_ok=True)
@@ -205,7 +219,7 @@ def main() -> None:
         "- Exclusions by reason: " + (", ".join(f"{k}={v}" for k, v in ex_df.reason.value_counts().items()) or "none"),
         "",
     ]
-    (OUT_DIR / "data_notes.md").write_text("\n".join(notes), encoding="utf-8")
+    update_notes_section(OUT_DIR / "data_notes.md", "prepare_labels", "\n".join(notes[2:]).rstrip())
 
     pd.set_option("display.width", 200)
     print("\n=== DATA FLOW ===")
