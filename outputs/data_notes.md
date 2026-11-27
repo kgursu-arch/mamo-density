@@ -30,6 +30,16 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 
 **Test setinde yüksek yoğunluk oranı %44 (75/170), train'de %35.** Dağılım kayması var: test'te yüksek sınıf daha sık. Accuracy bu orana bağlı değişir; balanced accuracy ve AUROC sınıf oranından etkilenmez, bu yüzden karşılaştırma için daha adil. Eşik train/val dağılımına göre seçildiği için test'te yüksek sınıfı kaçırma eğilimi olabilir; karışıklık matrisinde buna bakacağız.
 
+## İnceleme notları: inspect_10 (elle yazıldı, 2026-11-27, ilk 107 görüntüden seed 42 ile 5+5)
+
+- Polarite: 10/10 doğru (meme açık renk, arka plan siyah). Örneklerin hepsi MONOCHROME2, ters çevirme yok.
+- Geometri: 10/10'da en-boy oranı korunmuş, siyah dolgu yanlarda, gerilme yok.
+- **Film etiketleri/yazılar** (kırpılmadı): okunabilir yazı ("RCC"/"LCC") 4/10, hepsi düşük yoğunluk satırında. Yüksek yoğunluklu 5 görüntünün hiçbirinde okunabilir yazı yok. Ayrıca 3/10'da küçük işaret var. 10 görüntülük örnek kesin bir şey söylemez, ama model yazının varlığını kısayol olarak kullanabilir; hata analizinde buna bakılacak.
+- **Film kenarları/çerçeve** (parlak beyaz şerit veya blok): 7/10. Kenar piksellerinin bir kısmı doygun (en parlak değerde kalmış).
+- Taraf ile etiket arasında ilişki yok: sol memede yüksek oranı %37, sağda %36 (split.csv).
+- Normalizasyon uyarısı: 25/107 görüntüde piksellerin %0.5'ten fazlası doygun. Bu görüntülerde p99.5 = 65535, yani kırpma fiilen min-max'a dönüyor.
+- Cihaz etiketleri: Manufacturer ve ManufacturerModelName boş. Yalnızca dönüştürme yazılımı (MathWorks/MATLAB, ConversionType=WSD) kayıtlı; tarayıcı bilgisi DICOM'da yok. İşlenen 107 görüntünün hepsinde BitsStored=16.
+
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
 ## Auto: prepare_labels
 
