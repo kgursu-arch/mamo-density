@@ -59,6 +59,7 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Çift mesajı:** `"Mammogram A:" <görüntü> "Mammogram B:" <görüntü> <prompt>`.
 - **Ana metrik STRICT parse.** Lenient parse yalnızca ikincil olarak raporlanır. UNSURE ve MALFORMED cevaplar yanlış sayılır; abstention (çekimser kalma) oranı ayrıca raporlanır.
 - **Gri kontrol:** 512×512, tüm pikseller 128. Deterministik decoding ve birebir aynı görüntü nedeniyle 40 çalıştırma aynı cevabı vermeli. Görev 40 tekrar istediği için 40'ı da çalıştırılıp kaydedilecek. Raporda "tek kontrol görüntüsü, 40 tekrar" olarak açıklanacak. 40 cevaptan farklı olan çıkarsa bu deterministikliğin bozulduğunu gösterir ve ayrıca raporlanır.
+- **max_new_tokens=32 değişmiyor:** açıklama yazıp 32 token'da kesilen cevaplar strict parse'ta zaten MALFORMED sayılıyor; modelin "tek etiket döndür" talimatına uymaması ayrı bir bulgu olarak raporlanacak.
 - **Seçim:** 40 görüntü ve 20 çift yalnızca `split.csv`'den seçildi (seed 42, katılımcı başına 1 görüntü). Seçim VLM ya da CNN çalıştırılmadan commit edildi (`01a2c05`).
 - **Val deneme çalıştırması** (`outputs/vlm_smoke/`, sonuç olarak kullanılmaz): 5 tek görüntünün 5'i de HIGHER_DENSITY cevabı aldı (2'si yanlış). Çiftlerde 2 çiftten birinde iki sırada da "B" seçildi. Gri görüntü UNSURE aldı. 10 cevabın 10'u da strict parse edildi. Bu gözlemler yalnızca sezgi verir; test sonucu değildir.
 
