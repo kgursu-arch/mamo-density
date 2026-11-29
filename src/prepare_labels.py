@@ -2,7 +2,7 @@
 
 Inputs : data/csv/mass_case_description_{train,test}_set.csv
 Outputs: splits/split.csv, outputs/split_counts.csv, outputs/data_flow.csv,
-         outputs/exclusions.csv, outputs/data_notes.md
+         outputs/exclusions.csv, docs/notes.md (auto section)
 Run    : venv\\Scripts\\python src\\prepare_labels.py
 """
 from __future__ import annotations
@@ -219,7 +219,7 @@ def main() -> None:
         "- Exclusions by reason: " + (", ".join(f"{k}={v}" for k, v in ex_df.reason.value_counts().items()) or "none"),
         "",
     ]
-    update_notes_section(OUT_DIR / "data_notes.md", "prepare_labels", "\n".join(notes[2:]).rstrip())
+    update_notes_section(ROOT / "docs" / "notes.md", "prepare_labels", "\n".join(notes[2:]).rstrip())
 
     pd.set_option("display.width", 200)
     print("\n=== DATA FLOW ===")

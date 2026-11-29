@@ -1,167 +1,75 @@
 # Breast density from full mammograms: a ResNet-18 baseline and a controlled VLM test
 
-Kaan Gursu · ITU–Acıbadem mammography AI group · 2026-12-02
-Repository: https://github.com/kgursu-arch/mamo-density (commit [[TBD: final hash]])
+Kaan Gursu · ITU–Acıbadem mammography AI group · 2026-12-02 · Code, splits, predictions: https://github.com/kgursu-arch/mamo-density
 
-> Placeholders `[[TBD: ...]]` are filled from `outputs/` after the final runs. Target length ≤ 3 pages.
+## Main results
 
-## 1. Data and splits
-
-**Source.** CBIS-DDSM, Mass-Training and Mass-Test full-mammogram DICOMs and their description CSVs. No lesion crops, masks or calcification subset. CC view only.
-
-**Label.** The CSV `breast_density` field. BI-RADS assessment and pathology were not used. Categories 1–2 → *lower* (0), 3–4 → *higher* (1).
-
-**Cleaning.** One row per unique image: the CSV has one row per lesion, so an image with several lesions appears more than once. Image key = first folder of `image file path` (e.g. `Mass-Training_P_00001_LEFT_CC`). Each image was checked for:
-- consistency with its own row: participant ID, side, view and train/test prefix must match the CSV columns;
-- missing, invalid (not 1–4) or conflicting density values.
-
-**Table 1. Data flow.**
-
-| Step | Train | Test |
-|---|---|---|
-| CSV rows (CC+MLO) | 1318 | 378 |
-| CC rows | 607 | 177 |
-| Unique CC images | 573 | 170 |
-| Excluded: inconsistent / missing / invalid / conflicting | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
-| Excluded: train–test participant overlap | 0 | – |
-| **Final** | **573** | **170** |
-
-**Splits.**
-- **Participant overlap.** No participant (base ID `P_xxxxx`) appears in both the official training and test sets, so nothing was removed.
-- **Validation.** ≈20% of the official training set (20.1%), chosen with `StratifiedGroupKFold` (5 folds, fold 0, seed 42). The folds are grouped by participant, so both breasts of one woman always land in the same split. Without this, near-duplicate tissue patterns would leak into validation.
-- **Test.** The official test set was not touched until the final single evaluation.
-- **Label consistency.** No participant has different labels for the two breasts.
-
-**Table 2. Images / participants per split and class** (`splits/split.csv`).
-
-| Split | Lower (1–2) | Higher (3–4) | Total |
-|---|---|---|---|
-| Train | 300 / 284 | 158 / 156 | 458 / 440 |
-| Val | 75 / 71 | 40 / 39 | 115 / 110 |
-| Test | 95 / 92 | 75 / 70 | 170 / 162 |
-
-**Class balance.** The higher class is 34.5% of train and 34.8% of val, but 44.1% of test. Plain accuracy therefore shifts with prevalence, so we report balanced accuracy (the mean of the two per-class recalls) and AUROC.
-
-## 2. Preprocessing
-
-**DICOM checks.** DICOMs were read with pydicom.
-- All [[TBD: 743]] images are MONOCHROME2. MONOCHROME1 images would have been inverted. BitsStored = 16.
-- The DICOM headers carry only the conversion software (MathWorks/MATLAB, ConversionType WSD). Scanner manufacturer is absent, so digitizer effects cannot be checked from the headers.
-
-**Intensity normalization.**
-- Each image is mapped to [0, 1] by clipping at its own 0.5th and 99.5th percentiles.
-- The percentiles are computed on **non-saturated pixels only** (raw ≠ 65535).
-- Reason: film edges and labels are saturated at 65535. In 25 of the first 107 images more than 0.5% of pixels were saturated, which turned the clip into min–max scaling and compressed breast contrast. Excluding saturated pixels raised the mean breast-pixel intensity of those images from 114 to 140 (on a 0–255 scale).
-- The rule was fixed before any model was trained, using only training and validation images.
-- Trade-off: per-image scaling weakens absolute brightness differences between images.
-
-**Geometry.** The shorter side is padded with black to a centred square, so the aspect ratio is kept and the breast is not stretched. The square is then downsampled with area (BOX) averaging and cached as 8-bit PNG at **224×224** (CNN) and **512×512** (VLM). No cropping was done, so film labels and markers stay in the image.
-
-**Visual check.** Ten processed images (`outputs/inspect_10*.png`) showed correct polarity and padding with no stretching. A 40-image train+val sample (`outputs/inspect_text_40.png`) was used to count readable film text per class:
-- lower: **16/20** (11 clearly legible)
-- higher: **8/20** (5 clearly legible)
-
-This is a single visual count at 512 px and partly subjective. It is a potential shortcut.
-
-*Unverified hypothesis (not tested):* per-image normalization may contribute, because bright dense tissue raises the upper clip and labels then look dimmer in dense breasts. If so, the text difference would be partly a preprocessing side effect. Film edges or frames are visible in most images.
-
-## 3. Task 1: CNN baseline
-
-**Model.**
-- ImageNet-pretrained ResNet-18 (torchvision `IMAGENET1K_V1`).
-- All backbone weights are frozen, and the backbone is kept in eval mode so BatchNorm keeps its ImageNet statistics.
-- The new head `Linear(512, 2)` (1026 parameters) is the only trained layer.
-
-**Input.** Grayscale PNG → copied to 3 channels → ImageNet mean/std normalization.
-
-**Training.**
-
-| Setting | Value |
-|---|---|
-| Loss | class-weighted cross-entropy (weights 0.76 lower / 1.45 higher, inverse frequency in train) |
-| Optimizer | AdamW, lr 1e-3, weight decay 1e-4 |
-| Batch size | 32 |
-| Epochs | 30 |
-| Seed | 42 |
-| Augmentation | horizontal flip only. Laterality does not change density; brightness and contrast augmentations were avoided because density is an intensity property. |
-| Model selection | checkpoint with the best validation balanced accuracy (epoch 25 of 30, val balanced accuracy 0.828, val AUROC 0.881; val recall lower 0.88, higher 0.78). Val balanced accuracy fluctuated between 0.74 and 0.83 across epochs 2–30 (115 images), so the selected maximum is optimistic. Val AUROC rose steadily (0.80 to 0.88) with no sign of overfitting. |
-| Decision threshold | fixed at 0.5 (not tuned on validation) |
-
-**Test protocol.** The test set was evaluated once (`src/eval_cnn.py` refuses to run again). 95% CIs come from 1000 image-level bootstrap resamples (seed 42).
-
-**Table 3. Held-out test set (n = 170; 95 lower, 75 higher).**
-
-| | Balanced acc. [95% CI] | AUROC [95% CI] | Accuracy | Recall lower | Recall higher |
+| Task | Model | n | Balanced acc. | AUROC | Notes |
 |---|---|---|---|---|---|
-| ResNet-18 head | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] |
-| Majority class (always *lower*) | 0.500 | 0.500 | 0.559 | 1.000 | 0.000 |
+| 1 | ResNet-18, head only | 170 test | **0.847** [0.786, 0.897] | **0.916** [0.869, 0.953] | 95% bootstrap CI |
+| 1 | Majority class (always *lower*) | 170 test | 0.500 | 0.500 | accuracy 0.559 |
+| 2 | ResNet-18, head only | 40 test | 0.825 | – | recall lower 17/20, higher 16/20 |
+| 2 | Qwen3-VL-2B, strict parse | 40 test | 0.475 | – | 39/40 HIGHER; recall lower 0/20, higher 19/20; UNSURE 0/40, MALFORMED 0/40 |
+| 2 | Qwen3-VL-2B, gray control | 40 runs | – | – | 0/40 definite answers (all UNSURE) |
+| 2 | Qwen3-VL-2B, order test | 20 pairs | – | – | **0/20** correct pairs; same letter in both orders 12/20; 30/31 valid answers "B" |
 
-**Confusion matrix:** [[TBD: figure `outputs/cnn_test_confusion_matrix.png`]].
+The CNN is well above the majority baseline. The VLM is near chance, and the controls show it does not answer from image content.
 
-**Errors** (`outputs/errors/`: the two most confident errors per class).
-- False positives (true lower, predicted higher): [[TBD: 1–2 sentences: density 2 near the 2/3 border? bright film edge? text?]]
-- False negatives (true higher, predicted lower): [[TBD]]
+## 1. Data and preprocessing
 
-## 4. Task 2: Does a VLM use the mammogram?
+CBIS-DDSM Mass-Training and Mass-Test full mammograms, CC view only, one row per image. The label is the CSV `breast_density` field: 1–2 → *lower*, 3–4 → *higher*. Checks for missing, invalid, conflicting or inconsistent labels excluded 0 images. Train and test share no participants. Validation is ≈20% of training, grouped by participant (`StratifiedGroupKFold`, seed 42).
 
-**Model.** Qwen3-VL-2B-Instruct (revision `89644892`, bf16), no fine-tuning.
-- The official model-card example ran unchanged.
-- A smoke test on 5 validation images and 2 validation pairs checked image loading and parsing.
+| Images / participants | Train | Val | Test |
+|---|---|---|---|
+| Lower (1–2) | 300 / 284 | 75 / 71 | 95 / 92 |
+| Higher (3–4) | 158 / 156 | 40 / 39 | 75 / 70 |
 
-**Frozen protocol** (`src/vlm_config.py`, commit `81e6706`, frozen before any test run).
-- Prompts are verbatim from the task and SHA-256-checked at every run. No filenames, labels or metadata appear in any prompt.
-- Images are 512×512, giving 256 visual tokens per image (verified via `image_grid_thw`).
-- Decoding is greedy (`do_sample=False`, `max_new_tokens=32`).
-- Pair layout: `"Mammogram A:" <img> "Mammogram B:" <img> <question>`.
-- **Primary metric uses strict parsing:** the output must be exactly one allowed label. UNSURE and MALFORMED count as incorrect. Lenient parsing (exactly one allowed label anywhere in the text) is secondary.
+The higher class is 35% of train/val but 44% of test, so we report balanced accuracy (the mean of the per-class recalls) and AUROC.
 
-**Evaluation set** (`splits/vlm_eval_40.csv`, `splits/pairs_20.csv`, commit `01a2c05`, saved before any model run).
-- 40 test images: 20 lower and 20 higher, one per participant, seed 42.
-- 20 pairs, each with one lower and one higher image; every image is used once.
-- In run 1 the higher image is in position A for 10 pairs and in B for the other 10; run 2 swaps the order.
+**Preprocessing.** All 743 DICOMs are MONOCHROME2 (no inversion). Each image is clipped at its own 0.5/99.5th percentile of non-saturated pixels (film edges and labels sit at 65535). This rule was fixed on train/val. Images are black-padded to a square (no stretching, no cropping) and resized to 224 px (CNN) and 512 px (VLM). Readable film text appeared in 16/20 lower vs 8/20 higher train+val images, a potential shortcut.
 
-**Table 4. Same 40 test images.**
+## 2. Task 1: CNN baseline
 
-| Model | Balanced acc. | Accuracy | Recall lower | Recall higher | UNSURE rate | MALFORMED rate |
-|---|---|---|---|---|---|---|
-| CNN (ResNet-18 head) | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | – | – |
-| VLM, strict (primary) | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] |
-| VLM, lenient (secondary) | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] | [[TBD]] |
+**Method.** ImageNet ResNet-18, frozen backbone (eval mode), new `Linear(512, 2)` head only. Gray → 3 channels, ImageNet normalization, class-weighted cross-entropy, AdamW (lr 1e-3), batch 32, 30 epochs, horizontal flip, threshold 0.5, seed 42. Best validation balanced accuracy: 0.828 at epoch 25 (AUROC 0.881); optimistic, as it ranged 0.74–0.83 across epochs. Test evaluated once, after committing the checkpoint hash.
 
-**VLM output distribution:** [[TBD]].
+**Test results.** Confusion matrix: TN 76, FP 19, FN 8, TP 67 (recall lower 0.80, higher 0.89). Most errors are lower-density breasts called higher.
 
-**CNN/VLM agreement:** both correct [[TBD]], CNN only [[TBD]], VLM only [[TBD]], both wrong [[TBD]].
+![CNN errors](figs/fig1_cnn_errors.png)
+*Figure 1. The two most confident CNN errors per class (d = true density; FP = true lower called higher; FN = true higher called lower).*
 
-**Failures and disagreements (≥ 5).** [[TBD: table of 5+ cases with image, density, CNN p(high), VLM raw output, and one-line observation; refer to `outputs/vlm_test/task2_per_image.csv`]]
+**Errors.** Three of four are near the 2/3 border (d = 2, 2, 3); the fourth is a density-4 breast (P_01322). Film text appears only in the two false *higher* predictions, opposite to the text shortcut, so text does not explain them.
 
-## 5. What the gray-image and order-swap tests show
+## 3. Task 2: does the VLM use the mammogram?
 
-**Gray control.**
-- Setup: one uniform 512×512 gray image (value 128), sent with the same prompt and run 40 times. Decoding is deterministic, so the 40 runs are repeats of one control rather than 40 independent samples.
-- Result: definite answer (LOWER/HIGHER) [[TBD: k/40]]; outputs [[TBD]].
-- Interpretation: [[TBD. A definite answer here means the model gives a density label with no visual evidence. Accuracy on real images cannot reveal this, because a prior like "always HIGHER" can still look partly correct.]]
+**Protocol** (frozen in `src/vlm_config.py`, committed before any test run). Qwen3-VL-2B-Instruct, pinned revision, no fine-tuning; official example and 5 validation images first. Task prompts verbatim (SHA-256-checked), greedy decoding, `max_new_tokens=32`, pairs as `"Mammogram A:" <img> "Mammogram B:" <img> <question>`. The 40 test images (20/20, one per participant) and 20 pairs were saved before any run; the higher image is in A for 10 pairs in run 1, swapped in run 2. Primary metric: **strict** parsing (UNSURE/MALFORMED count as wrong).
 
-**Order swap.**
-- Correct pairs (higher image chosen in both orders): [[TBD]]/20.
-- Correct individual runs: [[TBD]]/40.
-- Same letter chosen in both orders, whatever the content: [[TBD]]/20.
-- Share of A among A/B answers: [[TBD]].
-- Interpretation: [[TBD. A model that picks the same position in both orders is answering from position, not image content. Per-run accuracy can still be about 50% while the pair-level score shows no real comparison. Mention instruction-following failures (MALFORMED explanations cut off at 32 tokens).]]
+Single-image abstention: UNSURE 0/40, MALFORMED 0/40. Lenient parsing (secondary) is unreliable: it reads "**Mammogram A" in two truncated explanations as A. The result is the same (0/20 pairs).
 
-**Takeaway:** [[TBD: 2 sentences comparing what accuracy alone suggests with what the controls reveal]].
+**CNN vs VLM on the 40 images:** both correct 15, CNN only 18, VLM only 4, both wrong 3.
 
-## 6. Limitations
+**Failures and disagreements.**
+1. **P_00951, P_01787, P_01416 (d=1).** CNN ~99% lower (correct); VLM HIGHER. The clearest cases of the VLM ignoring content.
+2. **P_01716 (d=3).** The VLM's only LOWER answer in 40, on a higher-density image; CNN correct (0.85).
+3. **P_01322, P_00837 (d=4).** "VLM only" correct, but not skill: the VLM said HIGHER for 20/20 lower and 19/20 higher images, so its answer does not depend on the class. The CNN missed both.
+4. **P_00544, P_00636, P_01257 (d=2).** Both wrong: border cases, possible label noise; CNN nearly undecided on P_01257 (0.54).
+5. **Order test.** 30/31 valid answers are "B"; 9/40 runs are MALFORMED (an explanation instead of A, B or UNSURE).
 
-- **Small evaluation sets.**
-  - CNN test: n = 170. The bootstrap CIs are wide, and image-level resampling ignores the few participants with two images (170 images from 162 participants).
-  - VLM: 40 images and 20 pairs. One image changes balanced accuracy by 2.5 points.
-- **Possible shortcuts.**
-  - Film text and laterality markers (readable text in 16/20 lower vs 8/20 higher train+val images), film edges and digitizer differences were not removed. Either model may use them.
-  - Scanner identity is not in the DICOM headers, so it could not be checked.
-- **Single seed and single configuration.** No variance over training seeds. The threshold was fixed at 0.5.
-- **Resolution.**
-  - The CNN sees 224×224 images. Fine fibroglandular texture is lost at that size, so the classifier may rely on global brightness and breast shape.
-  - The VLM sees 512×512.
-- **Label noise.** CBIS-DDSM density is a single reader's rating on digitized film. Categories 2 and 3 are hard to separate even for radiologists, and our binary cut falls exactly there.
-- **Distribution shift.** The higher class is 44% of test versus 35% of train.
-- **VLM scope.** One 2B model, one prompt, greedy decoding. These results do not generalize to larger or fine-tuned VLMs.
+![Task 2 failures](figs/fig2_task2_failures.png)
+*Figure 2. Selected Task 2 failures (d = true density; CNN p(high); VLM strict answer).*
+
+*Unverified hypothesis (not tested):* per-image normalization makes density-1 breasts look light gray, yet the CNN classifies them correctly; it may use texture as well as brightness.
+
+## 4. What accuracy alone does not show
+
+- **Gray control → 40/40 UNSURE** (deterministic decoding, so the 40 runs repeat one control). The VLM can tell when there is no image evidence.
+- **Single image → 39/40 HIGHER.** It does not use mammogram content to judge density.
+- **Order swap → 0/20 correct pairs; same letter in both orders 12/20; almost always "B".** It answers the comparison by position. Correct individual runs were 14/40: per-run accuracy looks partly correct only because the higher image is in B half the time.
+
+**Conclusion.** The VLM answers from a prior rather than from visual evidence. A balanced accuracy of 0.475 alone would not show this.
+
+## 5. Limitations
+
+- **Small sets:** CNN CIs about ±0.06; one VLM image = 2.5 points; bootstrap over images, not participants.
+- **Shortcuts not removed:** film text, film edges, digitizers (scanner not in headers).
+- **Single seed and configuration; 224 px CNN input; one 2B VLM and one prompt.**
+- **Label noise** at the 2-vs-3 border where our cut falls; **prevalence shift** (44% vs 35% higher).

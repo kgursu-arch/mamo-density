@@ -3,7 +3,7 @@
 - 5 val images, single-image prompt
 - 2 val lower/higher pairs, both orders
 - 1 gray control run (pipeline check)
-Outputs: outputs/vlm_smoke/smoke.jsonl, outputs/vlm_smoke/rendered_prompts.txt
+Outputs: outputs/dev/vlm_smoke/smoke.jsonl, outputs/dev/vlm_smoke/rendered_prompts.txt
 Run: venv\\Scripts\\python src\\vlm_smoke.py
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import vlm_config as C  # noqa: E402
 from vlm_common import (ROOT, gray_image, generate, load_model, load_png, pair_messages,  # noqa: E402
                         parse_pair, parse_single, single_messages)
 
-OUT = ROOT / "outputs" / "vlm_smoke"
+OUT = ROOT / "outputs" / "dev" / "vlm_smoke"
 LAB = {0: "LOWER_DENSITY", 1: "HIGHER_DENSITY"}
 
 

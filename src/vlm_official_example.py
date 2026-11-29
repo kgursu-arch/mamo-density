@@ -1,6 +1,6 @@
 # Verbatim copy of the official example from the Qwen/Qwen3-VL-2B-Instruct model card
 # (README.md at revision 89644892e4d85e24eaac8bacfd4f463576704203, lines 82-130).
-# Only change: none. Output is saved by the caller (stdout redirected to outputs/vlm_smoke/official_example.txt).
+# Only change: none. Output is saved by the caller (stdout redirected to outputs/dev/vlm_smoke/official_example.txt).
 from transformers import Qwen3VLForConditionalGeneration, AutoProcessor
 
 # default: Load the model on the available device(s)

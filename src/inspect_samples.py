@@ -1,6 +1,6 @@
 """Grid of 10 processed images (5 lower, 5 higher density) for visual inspection.
 
-Outputs: outputs/inspect_10.png (224 cache), outputs/inspect_10_512.png (512 cache)
+Outputs: outputs/inspect/inspect_10.png (224 cache), outputs/inspect/inspect_10_512.png (512 cache)
 Run    : venv\\Scripts\\python src\\inspect_samples.py
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ SEED = 42
 N_PER_CLASS = 5
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "outputs"
+INSPECT_DIR = OUT_DIR / "inspect"
 
 
 def main() -> None:
@@ -25,7 +26,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-per-class", type=int, default=N_PER_CLASS)
-    ap.add_argument("--name", default="inspect_10", help="output basename in outputs/")
+    ap.add_argument("--name", default="inspect_10", help="output basename in outputs/inspect/")
     ap.add_argument("--sizes", default="224,512")
     ap.add_argument("--splits", default="train,val,test",
                     help="which splits to sample from (text check uses train,val to keep test unseen)")
@@ -33,6 +34,7 @@ def main() -> None:
     n_pc, cols = args.n_per_class, min(args.n_per_class, 5)
     rows_per_class = -(-n_pc // cols)
 
+    INSPECT_DIR.mkdir(exist_ok=True)
     log = pd.read_csv(OUT_DIR / "preprocess_log.csv")
     log = log[log.split.isin(args.splits.split(","))]
     picks = []
@@ -43,7 +45,7 @@ def main() -> None:
             print(f"WARNING: only {n} processed images with label {lab}")
         picks.append(pool.sample(n=n, random_state=SEED))
     picks = pd.concat(picks, ignore_index=True)
-    picks[["image_id", "split", "density", "label", "photometric"]].to_csv(OUT_DIR / f"{args.name}.csv", index=False)
+    picks[["image_id", "split", "density", "label", "photometric"]].to_csv(INSPECT_DIR / f"{args.name}.csv", index=False)
 
     for size in (int(s) for s in args.sizes.split(",")):
         name = f"{args.name}.png" if size == 224 else f"{args.name}_{size}.png"
@@ -62,9 +64,9 @@ def main() -> None:
         fig.suptitle(f"Top half: lower density (1-2)   Bottom half: higher density (3-4)   [{size}x{size}]",
                      fontsize=10)
         fig.tight_layout()
-        fig.savefig(OUT_DIR / name, dpi=110)
+        fig.savefig(INSPECT_DIR / name, dpi=110)
         plt.close(fig)
-        print(f"saved outputs/{name}")
+        print(f"saved outputs/inspect/{name}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,28 @@
-# Data notes
+# Notes (all detail lives here)
+
+Hand-written notes are in Turkish; auto-generated sections (between `<!-- BEGIN/END -->`) are updated by `src/prepare_labels.py` and `src/preprocess.py`.
+
+## Run details (step → outputs)
+
+| # | Command (`venv\Scripts\python ...`) | Outputs |
+|---|---|---|
+| 1 | `src\prepare_labels.py` | `splits/split.csv`, `outputs/split_counts.csv`, `outputs/data_flow.csv`, `outputs/exclusions.csv` |
+| 2 | `src\preprocess.py --raw C:\cbis-ddsm-raw` | `data/cache_224/`, `data/cache_512/` (git-ignored), `outputs/dicom_map.csv`, `outputs/preprocess_log.csv`; re-runnable, skips done images |
+| 3 | `src\inspect_samples.py --splits train,val` and `... --n-per-class 20 --name inspect_text_40 --splits train,val` | `outputs/inspect/` |
+| 4 | `src\train_cnn.py` | `outputs/checkpoints/` (git-ignored), `outputs/cnn_train_log.csv`, `cnn_config.json` (incl. checkpoint SHA-256), `cnn_val_predictions.csv`, `cnn_curves.png` |
+| 5 | `src\eval_cnn.py` | **test, once**: `outputs/cnn_test_metrics.json` (bootstrap CIs, majority baseline), `cnn_test_predictions.csv`, `cnn_test_confusion_matrix.*`, `outputs/errors/` |
+| 6 | `src\select_vlm_eval.py` | `splits/vlm_eval_40.csv`, `splits/pairs_20.csv` (from `split.csv` only) |
+| 7 | `src\vlm_official_example.py`, `src\vlm_smoke.py` | `outputs/dev/vlm_smoke/` (validation only) |
+| 8 | `src\run_vlm.py` | **test, once**: `outputs/vlm_test/single.jsonl`, `gray.jsonl`, `pairs.jsonl`, `run_meta.json` |
+| 9 | `src\analyze_task2.py` | `outputs/vlm_test/task2_results.json`, `task2_summary.md`, `task2_per_image.csv`, `task2_pairs.csv` |
+| 10 | `src\make_report_figs.py`, `src\report_to_pdf.py` | `report/figs/`, `report/report.pdf` |
+
+- Steps 5 and 8 refuse to overwrite existing test outputs; a re-run needs `--force` and an entry in `DEVIATIONS.md`.
+- `run_vlm.py --dryrun-val` writes a validation-only dry run to `outputs/dev/vlm_dryrun/` (not results).
+- Frozen Task 2 settings: `src/vlm_config.py` (prompts + SHA-256, greedy decoding, 512 px, `PRIMARY_PARSE = "strict"`).
+- Reproduce exact package versions: `pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cu128`.
+- Raw data: NBIA Data Retriever with `manifests/*.tcia`, directory type **Descriptive**, ~49 GB, 1592 DICOMs (CC + MLO; MLO ignored). Description CSVs go in `data/csv/`.
+- Determinism: seed 42 everywhere; `cudnn.deterministic=True`, `num_workers=0`; VLM greedy decoding, model revision pinned.
 
 ## Sunum notları (elle yazıldı)
 
@@ -30,7 +54,7 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 
 **Test setinde yüksek yoğunluk oranı %44 (75/170), train'de %35.** Dağılım kayması var: test'te yüksek sınıf daha sık. Accuracy bu orana bağlı değişir; balanced accuracy ve AUROC sınıf oranından etkilenmez, bu yüzden karşılaştırma için daha adil. Eşik train/val dağılımına göre seçildiği için test'te yüksek sınıfı kaçırma eğilimi olabilir; karışıklık matrisinde buna bakacağız.
 
-## İnceleme notları: inspect_10 (elle yazıldı, 2026-11-27, ilk 107 görüntüden seed 42 ile 5+5)
+## İnceleme notları: inspect_10 (elle yazıldı, 2026-11-27, o anki ilk 107 görüntüden seed 42 ile 5+5; `outputs/inspect/inspect_10*.png` sonradan tam train+val'den yeniden üretildi, bu yüzden görüntüler farklı)
 
 - Polarite: 10/10 doğru (meme açık renk, arka plan siyah). Örneklerin hepsi MONOCHROME2, ters çevirme yok.
 - Geometri: 10/10'da en-boy oranı korunmuş, siyah dolgu yanlarda, gerilme yok.
@@ -51,9 +75,9 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 | P_01322_RIGHT_CC | d=4 | 0.16 | Gri zemin üzerinde belirgin damar ve lifler; görsel olarak az yoğun görünüyor (etiket gürültüsü olabilir). Sağ üstte metal işaretleyici, yazı yok. |
 
 - **Yazı kısayolu açısından:** 2 FP'de yazı ya da işaret var, 2 FN'de yok. Kısayol yazıyı *düşük* sınıfla ilişkilendirir, oysa bu hatalar ters yönde. Yani bu dört hata yazı kısayoluyla açıklanmıyor.
-- **Asıl örüntü:** hataların hepsi 2/3 sınırında ya da doku dağılımı belirsiz vakalar.
+- **Asıl örüntü** (düzeltildi, 2026-11-29): 4 hatanın 3'ü 2/3 sınırında (d=2, 2, 3); biri d=4 (P_01322).
 
-**VLM / CNN, `outputs/vlm_test/failures_panel.png`**
+**VLM / CNN, `report/figs/fig2_task2_failures.png`**
 
 - **P_00951 (d=1) ve P_01787 (d=1):** CNN doğru (p=0.01), VLM HIGHER dedi.
   - Yağlı meme, normalizasyondan sonra bütünüyle açık gri görünüyor. VLM "parlak = yoğun" yorumu yapıyor olabilir.
@@ -72,7 +96,7 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
   - Ama gerçek mamogramlar arasında ayrım yapmıyor.
 - Çift testinde 30/31 geçerli A/B cevabı "B" oldu; 9 çalıştırma MALFORMED (açıklama yazıp kesildi).
 
-## Yazı/etiket sayımı: inspect_text_40 (elle sayıldı, 2026-11-27, yalnızca train+val, seed 42, sınıf başına 20)
+## Yazı/etiket sayımı: inspect_text_40 (`outputs/inspect/inspect_text_40_512.png`, elle sayıldı, 2026-11-27, yalnızca train+val, seed 42, sınıf başına 20)
 
 - **Sayım kuralı:** 512'lik grid'de harf ya da rakam olarak okunabilen her film yazısı sayıldı ("RCC", "LCC", "R", rakamlar, el yazısı etiketler). Okunamayan küçük lekeler ve üçgen işaretler sayılmadı. "Net" ve "soluk ama okunabilir" ayrıca not edildi.
 
@@ -107,7 +131,7 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Gri kontrol:** 512×512, tüm pikseller 128. Deterministik decoding ve birebir aynı görüntü nedeniyle 40 çalıştırma aynı cevabı vermeli. Görev 40 tekrar istediği için 40'ı da çalıştırılıp kaydedilecek. Raporda "tek kontrol görüntüsü, 40 tekrar" olarak açıklanacak. 40 cevaptan farklı olan çıkarsa bu deterministikliğin bozulduğunu gösterir ve ayrıca raporlanır.
 - **max_new_tokens=32 değişmiyor:** açıklama yazıp 32 token'da kesilen cevaplar strict parse'ta zaten MALFORMED sayılıyor; modelin "tek etiket döndür" talimatına uymaması ayrı bir bulgu olarak raporlanacak.
 - **Seçim:** 40 görüntü ve 20 çift yalnızca `split.csv`'den seçildi (seed 42, katılımcı başına 1 görüntü). Seçim VLM ya da CNN çalıştırılmadan commit edildi (`01a2c05`).
-- **Val deneme çalıştırması** (`outputs/vlm_smoke/`, sonuç olarak kullanılmaz): 5 tek görüntünün 5'i de HIGHER_DENSITY cevabı aldı (2'si yanlış). Çiftlerde 2 çiftten birinde iki sırada da "B" seçildi. Gri görüntü UNSURE aldı. 10 cevabın 10'u da strict parse edildi. Bu gözlemler yalnızca sezgi verir; test sonucu değildir.
+- **Val deneme çalıştırması** (`outputs/dev/vlm_smoke/`, sonuç olarak kullanılmaz): 5 tek görüntünün 5'i de HIGHER_DENSITY cevabı aldı (2'si yanlış). Çiftlerde 2 çiftten birinde iki sırada da "B" seçildi. Gri görüntü UNSURE aldı. 10 cevabın 10'u da strict parse edildi. Bu gözlemler yalnızca sezgi verir; test sonucu değildir.
 
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
 ## Auto: prepare_labels

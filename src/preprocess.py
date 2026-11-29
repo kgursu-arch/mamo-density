@@ -182,7 +182,7 @@ def main() -> None:
             "texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). "
             "The uniform-gray control image uses the same 512x512 size.",
         ])
-        update_notes_section(OUT_DIR / "data_notes.md", "preprocess", body)
+        update_notes_section(ROOT / "docs" / "notes.md", "preprocess", body)
 
 
 if __name__ == "__main__":

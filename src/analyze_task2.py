@@ -3,8 +3,8 @@
 Primary = STRICT parse (UNSURE and MALFORMED count as incorrect); LENIENT reported as secondary.
 Outputs (in --vlm-dir): task2_results.json, task2_summary.md, task2_per_image.csv, task2_pairs.csv
 Run (test)   : venv\\Scripts\\python src\\analyze_task2.py
-Run (dry run): venv\\Scripts\\python src\\analyze_task2.py --vlm-dir outputs/vlm_dryrun
-               --eval-csv outputs/vlm_dryrun/vlm_eval.csv --pairs-csv outputs/vlm_dryrun/pairs.csv
+Run (dry run): venv\\Scripts\\python src\\analyze_task2.py --vlm-dir outputs/dev/vlm_dryrun
+               --eval-csv outputs/dev/vlm_dryrun/vlm_eval.csv --pairs-csv outputs/dev/vlm_dryrun/pairs.csv
                --cnn-preds <val predictions csv>
 """
 from __future__ import annotations

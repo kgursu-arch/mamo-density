@@ -7,7 +7,7 @@ Test mode (default): splits/vlm_eval_40.csv + splits/pairs_20.csv -> outputs/vlm
   run_meta.json (versions, config snapshot, timing)
 Refuses to overwrite existing outputs without --force (log any re-run in DEVIATIONS.md).
 
-Dry-run mode (--dryrun-val): builds a small VAL set (10 images, 5 pairs) and writes to outputs/vlm_dryrun/.
+Dry-run mode (--dryrun-val): builds a small VAL set (10 images, 5 pairs) and writes to outputs/dev/vlm_dryrun/.
 Run: venv\\Scripts\\python src\\run_vlm.py
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ def main() -> None:
 
     split = pd.read_csv(ROOT / "splits" / "split.csv")
     if args.dryrun_val:
-        out = ROOT / "outputs" / "vlm_dryrun"
+        out = ROOT / "outputs" / "dev" / "vlm_dryrun"
         out.mkdir(parents=True, exist_ok=True)
         ev_p, pr_p = make_val_set(split, out)
         expect_split, n_gray = "val", 10
