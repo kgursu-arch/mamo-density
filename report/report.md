@@ -1,6 +1,6 @@
 # Breast density from full mammograms: a ResNet-18 baseline and a controlled VLM test
 
-Kaan Gursu · ITU–Acıbadem mammography AI group · 2026-12-02 · Code, splits, predictions: https://github.com/kgursu-arch/mamo-density
+Kaan Gursu · ITU–ACU Mamo Akademik · 2026-12-02 · Code, splits, predictions: https://github.com/kgursu-arch/mamo-density
 
 ## Main results
 
