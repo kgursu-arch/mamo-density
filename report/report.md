@@ -37,7 +37,7 @@ The higher class is 35% of train/val but 44% of test, so we report balanced accu
 ![CNN errors](figs/fig1_cnn_errors.png)
 *Figure 1. The two most confident CNN errors per class (d = true density; FP = true lower called higher; FN = true higher called lower).*
 
-**Errors.** Three of four are near the 2/3 border (d = 2, 2, 3); the fourth is a density-4 breast (P_01322). Film text appears only in the two false *higher* predictions, opposite to the text shortcut, so text does not explain them.
+**Errors.** Three of four are near the 2/3 border (d = 2, 2, 3); the fourth is a density-4 breast (P_01322). Clearly legible film text appears in one false-higher case (P_01351), the opposite direction to the text shortcut, so text does not explain that error.
 
 ## 3. Task 2: does the VLM use the mammogram?
 
@@ -62,7 +62,7 @@ Single-image abstention: UNSURE 0/40, MALFORMED 0/40. Lenient parsing (secondary
 ## 4. What accuracy alone does not show
 
 - **Gray control → 40/40 UNSURE** (deterministic decoding, so the 40 runs repeat one control). The VLM can tell when there is no image evidence.
-- **Single image → 39/40 HIGHER.** It does not use mammogram content to judge density.
+- **Single image → 39/40 HIGHER.** It shows no sign of using mammogram content to judge density.
 - **Order swap → 0/20 correct pairs; same letter in both orders 12/20; almost always "B".** It answers the comparison by position. Correct individual runs were 14/40: per-run accuracy looks partly correct only because the higher image is in B half the time.
 
 **Conclusion.** The VLM answers from a prior rather than from visual evidence. A balanced accuracy of 0.475 alone would not show this.
