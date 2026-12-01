@@ -11,7 +11,7 @@ Kaan Gursu · ITU–ACU Mamo Akademik · 2026-12-02 · Code, splits, predictions
 | 2 | ResNet-18, head only | 40 test | 0.825 | – | recall lower 17/20, higher 16/20 |
 | 2 | Qwen3-VL-2B, strict parse | 40 test | 0.475 | – | 39/40 HIGHER; recall lower 0/20, higher 19/20; UNSURE 0/40, MALFORMED 0/40 |
 | 2 | Qwen3-VL-2B, gray control | 40 runs | – | – | 0/40 definite answers (all UNSURE) |
-| 2 | Qwen3-VL-2B, order test | 20 pairs | – | – | **0/20** correct pairs; same letter in both orders 12/20; 30/31 valid answers "B" |
+| 2 | Qwen3-VL-2B, order test | 20 pairs | – | – | **0/20** correct pairs; same letter in both orders: 12/13 valid pairs (all B-B); 30/31 valid answers "B" |
 
 The CNN is well above the majority baseline. The VLM is near chance, and the controls show it does not answer from image content.
 
@@ -63,7 +63,7 @@ Single-image abstention: UNSURE 0/40, MALFORMED 0/40. Lenient parsing (secondary
 
 - **Gray control → 40/40 UNSURE** (deterministic decoding, so the 40 runs repeat one control). The VLM can tell when there is no image evidence.
 - **Single image → 39/40 HIGHER.** It shows no sign of using mammogram content to judge density.
-- **Order swap → 0/20 correct pairs; same letter in both orders 12/20; almost always "B".** It answers the comparison by position. Correct individual runs were 14/40: per-run accuracy looks partly correct only because the higher image is in B half the time.
+- **Order swap → 0/20 correct pairs.** In 13 of 20 pairs both answers were a valid A or B; in 12 of these 13 the model chose the same letter in both orders (all B-B, none A-A); the other 7 pairs had at least one malformed answer. It answers the comparison by position. Correct individual runs were 14/40: per-run accuracy looks partly correct only because the higher image is in B half the time.
 
 **Conclusion.** The VLM answers from a prior rather than from visual evidence. A balanced accuracy of 0.475 alone would not show this.
 

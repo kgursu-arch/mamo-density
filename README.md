@@ -20,11 +20,17 @@ venv\Scripts\python -m pip install pydicom pandas numpy scikit-learn matplotlib 
 venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-Exact versions are pinned in `requirements-lock.txt`. Raw DICOMs (~49 GB, downloaded with the manifests in `manifests/`) stay outside the repo.
+Exact pinned versions (`requirements-lock.txt`):
+
+```powershell
+venv\Scripts\python -m pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cu128
+```
+
+**Data:** from the TCIA CBIS-DDSM collection page (https://www.cancerimagingarchive.net/collection/cbis-ddsm/), download the Mass-Training and Mass-Test full mammogram DICOMs with the NBIA manifests in `manifests/`; keep them outside the repo (~49 GB). Put the Mass-Training and Mass-Test description CSVs (`mass_case_description_train_set.csv`, `mass_case_description_test_set.csv`) in `data/csv/`.
 
 ## Run order
 
-`prepare_labels` → `preprocess` → `inspect_samples` → `train_cnn` → `eval_cnn` (test, once) → `select_vlm_eval` → `vlm_smoke` → `run_vlm` (test, once) → `analyze_task2` → `make_report_figs` → `report_to_pdf`. Each runs as `venv\Scripts\python src\<name>.py`; arguments and outputs are listed in `docs/notes.md`.
+`prepare_labels` → `preprocess` → `inspect_samples` → `train_cnn` → `eval_cnn` (test, once) → `select_vlm_eval` → `vlm_official_example` → `vlm_smoke` → `run_vlm` (test, once) → `analyze_task2` → `make_report_figs` → `report_to_pdf`. Each runs as `venv\Scripts\python src\<name>.py`; arguments and outputs are listed in `docs/notes.md`.
 
 ## Folders
 
