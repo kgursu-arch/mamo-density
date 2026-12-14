@@ -16,7 +16,7 @@ This repository classifies breast density on CBIS-DDSM full mammograms (CC view)
 ```powershell
 py -3.13 -m venv venv
 venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-venv\Scripts\python -m pip install pydicom pandas numpy scikit-learn matplotlib pillow transformers accelerate
+venv\Scripts\python -m pip install pydicom pandas numpy scikit-learn matplotlib pillow transformers accelerate idc-index
 venv\Scripts\python -m unittest discover -s tests -v
 ```
 
@@ -27,6 +27,14 @@ venv\Scripts\python -m pip install -r requirements-lock.txt --extra-index-url ht
 ```
 
 **Data:** from the TCIA CBIS-DDSM collection page (https://www.cancerimagingarchive.net/collection/cbis-ddsm/), download the Mass-Training and Mass-Test full mammogram DICOMs with the NBIA manifests in `manifests/`; keep them outside the repo (~49 GB). Put the Mass-Training and Mass-Test description CSVs (`mass_case_description_train_set.csv`, `mass_case_description_test_set.csv`) in `data/csv/`.
+
+**Mass lesion crops (mass classification task):** the grayscale CC mass crops (not the ROI masks) come from NCI Imaging Data Commons (IDC v25) through `idc-index`, no login needed. One command downloads the 784 crops (607 train + 177 test, ~240 MB), checks the pixels (no mask, not full-mammogram size) and writes `manifest.csv` next to the files and a copy to `outputs/crops_manifest.csv`:
+
+```powershell
+venv\Scripts\python src\download_crops.py --out C:\cbis-ddsm-raw\idc_mass_cc_crops
+```
+
+It needs `data/csv/` and `outputs/preprocess_log.csv` (in the repo; the full-mammogram sizes for the size check). Why the script does not just filter on `SeriesDescription`: see "Veri işleme kararı: IDC kırpımları" in [`docs/notes.md`](docs/notes.md).
 
 ## Run order
 
@@ -39,8 +47,8 @@ venv\Scripts\python -m pip install -r requirements-lock.txt --extra-index-url ht
 | `manifests/` | NBIA download manifests |
 | `splits/` | `split.csv`, `vlm_eval_40.csv`, `pairs_20.csv` |
 | `src/` | all code |
-| `tests/` | unit tests (label cleaning, split invariants) |
-| `outputs/` | final metrics, predictions, test outputs; `outputs/inspect/` visual checks; `outputs/dev/` smoke/dry runs (not results) |
+| `tests/` | unit tests (label cleaning, split invariants, crop selection rule) |
+| `outputs/` | final metrics, predictions, test outputs; `crops_manifest.csv` (IDC crop download); `outputs/inspect/` visual checks; `outputs/dev/` smoke/dry runs (not results); `outputs/qc/` crop previews (git-ignored) |
 | `report/` | `report.md`, `report.pdf`, `figs/` |
 | `docs/` | `notes.md`: all detailed notes and decisions |
 | `data/` | git-ignored CSV copies and PNG caches |

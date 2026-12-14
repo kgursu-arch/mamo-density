@@ -1,6 +1,6 @@
 # Notes (all detail lives here)
 
-Hand-written notes are in Turkish; auto-generated sections (between `<!-- BEGIN/END -->`) are updated by `src/prepare_labels.py` and `src/preprocess.py`.
+Hand-written notes are in Turkish; auto-generated sections (between `<!-- BEGIN/END -->`) are updated by `src/prepare_labels.py`, `src/preprocess.py` and `src/download_crops.py`.
 
 ## Run details (step → outputs)
 
@@ -16,6 +16,7 @@ Hand-written notes are in Turkish; auto-generated sections (between `<!-- BEGIN/
 | 8 | `src\run_vlm.py` | **test, once**: `outputs/vlm_test/single.jsonl`, `gray.jsonl`, `pairs.jsonl`, `run_meta.json` |
 | 9 | `src\analyze_task2.py` | `outputs/vlm_test/task2_results.json`, `task2_summary.md`, `task2_per_image.csv`, `task2_pairs.csv` |
 | 10 | `src\make_report_figs.py`, `src\report_to_pdf.py` | `report/figs/`, `report/report.pdf` |
+| 11 | `src\download_crops.py --out C:\cbis-ddsm-raw\idc_mass_cc_crops` (mass task) | `<out>/Mass-Training/`, `<out>/Mass-Test/` (784 crop DICOMs, outside the repo), `<out>/manifest.csv`, `outputs/crops_manifest.csv`, `outputs/qc/` (git-ignored) |
 
 - Steps 5 and 8 refuse to overwrite existing test outputs; a re-run needs `--force` and an entry in `DEVIATIONS.md`.
 - `run_vlm.py --dryrun-val` writes a validation-only dry run to `outputs/dev/vlm_dryrun/` (not results).
@@ -133,6 +134,23 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Seçim:** 40 görüntü ve 20 çift yalnızca `split.csv`'den seçildi (seed 42, katılımcı başına 1 görüntü). Seçim VLM ya da CNN çalıştırılmadan commit edildi (`01a2c05`).
 - **Val deneme çalıştırması** (`outputs/dev/vlm_smoke/`, sonuç olarak kullanılmaz): 5 tek görüntünün 5'i de HIGHER_DENSITY cevabı aldı (2'si yanlış). Çiftlerde 2 çiftten birinde iki sırada da "B" seçildi. Gri görüntü UNSURE aldı. 10 cevabın 10'u da strict parse edildi. Bu gözlemler yalnızca sezgi verir; test sonucu değildir.
 
+## Veri işleme kararı: IDC kırpımları (elle yazıldı, 2026-12-14, kitle sınıflandırma görevi, model eğitilmeden önce)
+
+- **Kaynak:** Mass-Training ve Mass-Test CC kitle kırpımları NCI Imaging Data Commons'tan (IDC v25, `idc-index`, koleksiyon `cbis_ddsm`) indirildi, TCIA portalından değil. Lezyon listesi resmi CSV'lerin CC satırları (train 607, test 177). Anahtar: `<görüntü klasörü>_<abnormality id>`, ör. `Mass-Training_P_00001_LEFT_CC_1`. Bu, IDC'deki `PatientID` ve CSV'deki kırpım klasörü adıyla birebir aynı (607/607, 177/177).
+- **Sorun:** IDC'de her kitle üç biçimden birinde saklanıyor. Seri etiketi kırpımı güvenilir göstermiyor:
+
+  | Biçim (`manifest.csv` → `layout`) | Train | Test | İçerik |
+  |---|---|---|---|
+  | `ayri_seri` | 46 | 6 | "cropped images" (1 dosya = kırpım) + "ROI mask images" (1 dosya = maske) |
+  | `tek_seri_cropped` | 303 | 84 | "cropped images" etiketli tek seri, 2 dosya (kırpım + maske) |
+  | `tek_seri_roi` | 258 | 87 | "ROI mask images" etiketli tek seri, 2 dosya (kırpım + maske) |
+
+  `SeriesDescription = 'cropped images'` ile süzmek 258 + 87 kırpımı kaçırır; seri bazında indirmek 732 maskeyi de indirir (~13 GB).
+- **Seçim kuralı** (piksele bakılmadan, sabit): `ayri_seri` → "cropped images" serisindeki tek dosya; `tek_seri_*` → iki dosyadan küçük olanı. 732 iki dosyalı seride küçük/büyük bayt oranı en fazla 0.162 (medyan 0.015): kırpımlar 31 KB–2.4 MB, maskeler tam mamogram boyutunda (7.4–35.7 MB). Belirsiz vaka yok.
+- **Asıl doğrulama piksel kontrolü:** seçilen dosya (a) ≤ 2 farklı piksel değeri içeriyorsa (maske, ör. yalnızca 0/255) ya da (b) satır × sütunu o görüntünün tam mamogramıyla aynıysa (`outputs/preprocess_log.csv`) reddedilir. Yalnızca o zaman o kitlenin serileri tamamen indirilir, iki koşulu da geçen tek dosya seçilir ve vaka `fallback=True` olarak kaydedilir. Bunun dışında kural değişmez. Sonuç: 784/784 geçti, fallback 0, en az farklı piksel değeri 340, boyutlar 95–1099 px. Tüm kırpımlar 16 bit, MONOCHROME2.
+- **Neden DEVIATIONS'a yazılmadı:** hocanın yönergesi "ROI and Cropped Images dosyalarındaki gri seviyeli kırpımı kullan" diyor; bu bir veri işleme kararı, yönergeden sapma değil. Modele yine kırpım veriliyor, maske verilmiyor.
+- **Not (ileride ön işleme için):** 784/784 kırpımda en yüksek piksel değeri 65535 (`crops_manifest.csv` → `pix_max`). Bu, her kırpımda en az bir doygun piksel olduğunu ya da dönüştürme sırasında maksimuma ölçeklendiğini gösterebilir (doğrulanmadı). Kırpımlarda da tam mamogramdaki doygun piksel kararının (yüzdelikler doygun olmayan piksellerde) gözden geçirilmesi gerekecek.
+
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
 ## Auto: prepare_labels
 
@@ -153,3 +171,14 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Geometry: pad shorter side with black to a centered square (aspect ratio kept, no stretching), then area (BOX) downsampling. No cropping; film labels/markers are kept.
 - Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes 32x32-pixel patches as one visual token, so 224 gives only 7x7=49 tokens (too coarse for tissue texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). The uniform-gray control image uses the same 512x512 size.
 <!-- END preprocess -->
+
+<!-- BEGIN download_crops (auto-generated, do not edit) -->
+## Auto: download_crops
+
+- Source: NCI IDC v25 via idc-index, collection `cbis_ddsm`; lesions = CC rows of the Mass CSVs (train 607, test 177); all matched in IDC.
+- Layout counts (train / test): ayri_seri 46 / 6; tek_seri_cropped 303 / 84; tek_seri_roi 258 / 87.
+- Size rule on the 732 two-file series: crop/mask byte ratio max 0.162 (median 0.015).
+- Downloaded crops: 784 files, 239.2 MB; rows 129-1099, cols 95-1086; distinct pixel values min 340; BitsStored 16=784; Photometric MONOCHROME2=784.
+- Pixel check: mask-like 0, full-mammogram size 0, PatientID tag mismatch 0 (after fallback). Fallback cases: 0.
+- QC previews: 5 random crops (seed 42) in `outputs/qc/` (git-ignored).
+<!-- END download_crops -->
