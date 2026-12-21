@@ -1,0 +1,55 @@
+{
+  "constant_prediction_val_nll": 0.6929194553588863,
+  "train_malignant_rate": 0.48705882352941177,
+  "temperature": 0.66983475494633,
+  "calibrated_threshold": 0.48391939434850517,
+  "val_nll_calibrated": 0.5332512894883726,
+  "bayes_main": "bayes_beta1",
+  "bayes_fallback_triggered": false,
+  "epochs": {
+    "deterministic": {
+      "selected": 3,
+      "run": 23
+    },
+    "bayes_beta1": {
+      "selected": 116,
+      "run": 166
+    }
+  },
+  "models": {
+    "deterministic": {
+      "threshold": 0.48922660308858235,
+      "val_nll": 0.5459648527087166,
+      "val_auroc": 0.8080378250591017,
+      "val_balanced_accuracy": 0.7612293144208038,
+      "val_sensitivity": 0.7777777777777778,
+      "val_specificity": 0.7446808510638298
+    },
+    "mc_dropout": {
+      "threshold": 0.43670488429048115,
+      "val_nll": 0.5532603352318103,
+      "val_auroc": 0.8018912529550828,
+      "val_balanced_accuracy": 0.7621749408983451,
+      "val_sensitivity": 0.8222222222222222,
+      "val_specificity": 0.7021276595744681
+    },
+    "bayes_beta1": {
+      "threshold": 0.6185543827227016,
+      "val_nll": 0.573018831923594,
+      "val_auroc": 0.7659574468085106,
+      "val_balanced_accuracy": 0.7139479905437353,
+      "val_sensitivity": 0.5555555555555556,
+      "val_specificity": 0.8723404255319149
+    }
+  },
+  "checkpoints": {
+    "deterministic": {
+      "file": "data/mass/checkpoints/deterministic.npz",
+      "sha256": "6939f4af018c746661b1a1cb919cda643d10262b8121f492639079b0a6ce9408"
+    },
+    "bayes_beta1": {
+      "file": "data/mass/checkpoints/bayes_beta1.npz",
+      "sha256": "bb4a13f1add094a4533494d381102e9a7048bf4b818a91b213de6e2b2bdc3a77"
+    }
+  }
+}
