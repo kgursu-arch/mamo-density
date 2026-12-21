@@ -151,6 +151,13 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Neden DEVIATIONS'a yazılmadı:** hocanın yönergesi "ROI and Cropped Images dosyalarındaki gri seviyeli kırpımı kullan" diyor; bu bir veri işleme kararı, yönergeden sapma değil. Modele yine kırpım veriliyor, maske verilmiyor.
 - **Not (ileride ön işleme için):** 784/784 kırpımda en yüksek piksel değeri 65535 (`crops_manifest.csv` → `pix_max`). Bu, her kırpımda en az bir doygun piksel olduğunu ya da dönüştürme sırasında maksimuma ölçeklendiğini gösterebilir (doğrulanmadı). Kırpımlarda da tam mamogramdaki doygun piksel kararının (yüzdelikler doygun olmayan piksellerde) gözden geçirilmesi gerekecek.
 
+## Görev 1 analiz ayrıntısı: bootstrap'ta inceleme seçimi (elle yazıldı, 2026-12-21, resmi test çalıştırılmadan önce)
+
+- **Karar:** hasta bazlı bootstrap'ta en belirsiz %10 ve %20, her örneklemde yeniden seçilir. Böylece güven aralığı seçimin oynaklığını da içerir.
+- `LOCKED_RULES.md` bu ayrıntıyı belirtmiyordu. Karar testten önce verildi ve Kaan tarafından onaylandı.
+- **Etkisi:** yalnızca kalan hata oranının ve hata azalmasının güven aralıkları. Nokta değerleri, rastgele aralık ve "rastgeleden iyi" ölçütü etkilenmez.
+- Rapor için diğer notlar: `report/mass/report_notes.md`.
+
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
 ## Auto: prepare_labels
 
