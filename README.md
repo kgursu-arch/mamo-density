@@ -40,6 +40,25 @@ It needs `data/csv/` and `outputs/preprocess_log.csv` (in the repo; the full-mam
 
 `prepare_labels` → `preprocess` → `inspect_samples` → `train_cnn` → `eval_cnn` (test, once) → `select_vlm_eval` → `vlm_official_example` → `vlm_smoke` → `run_vlm` (test, once) → `analyze_task2` → `make_report_figs` → `report_to_pdf`. Each runs as `venv\Scripts\python src\<name>.py`; arguments and outputs are listed in `docs/notes.md`.
 
+## Mass classification project (benign vs malignant crops)
+
+All rules were locked before the test was opened: [`LOCKED_RULES.md`](LOCKED_RULES.md). Task 1 draft report: [`report/mass/task1/report.md`](report/mass/task1/report.md). Needs the crops from the step above in `C:\cbis-ddsm-raw\idc_mass_cc_crops` and the CSVs in `data/csv/`. Run in this order:
+
+```powershell
+venv\Scripts\python src\mass\mass_labels.py      # labels, patient-level split
+venv\Scripts\python src\mass\mass_images.py      # 224x224 PNG cache
+venv\Scripts\python src\mass\mass_features.py    # frozen ResNet-18 features, 5 conditions
+venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks\make_moons.ipynb
+venv\Scripts\python src\mass\mass_train.py       # both heads; T and thresholds from val
+venv\Scripts\python src\mass\mass_task1.py --split val                   # rehearsal, not a result
+venv\Scripts\python src\mass\mass_task1.py --split test --confirm-test   # official test, once
+venv\Scripts\python src\mass\mass_task1_figs.py  # report figures
+venv\Scripts\python src\report_to_pdf.py report\mass\task1\report.md 8
+venv\Scripts\python -m unittest discover -s tests
+```
+
+`mass_train.py` and `mass_task1.py` refuse to overwrite the committed outputs. PNGs, features and weights stay in `data/mass/` (git-ignored); results are in `outputs/mass/`.
+
 ## Folders
 
 | Folder | Contents |

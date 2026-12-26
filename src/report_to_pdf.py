@@ -1,7 +1,7 @@
 r"""Render report/report.md to report/report.pdf (A4, 11 pt, 2 cm margins) with headless Chrome.
 
 Minimal markdown -> HTML (headings, paragraphs, lists, tables, images, bold/italic/code); no extra packages.
-Run: venv\Scripts\python src\report_to_pdf.py
+Run: venv\Scripts\python src\report_to_pdf.py [report.md] [table font, pt]   (default: report/report.md, body size)
 """
 import html
 import re
@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-src = ROOT / "report" / "report.md"
-pdf = ROOT / "report" / "report.pdf"
+src = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "report" / "report.md"
+pdf = src.with_suffix(".pdf")
 out = Path(tempfile.gettempdir()) / "mamo_report.html"
 lines = src.read_text(encoding="utf-8").splitlines()
 
@@ -73,6 +73,10 @@ h1 { font-size: 16pt; margin: 0 0 6pt; } h2 { font-size: 13pt; margin: 12pt 0 4p
 p, ul, ol { margin: 4pt 0; } table { border-collapse: collapse; margin: 6pt 0; }
 th, td { border: 1px solid #999; padding: 2pt 5pt; text-align: left; }
 img { max-width: 100%; } code { font-size: 10pt; }"""
+if len(sys.argv) > 2:
+    css += f" table {{ font-size: {float(sys.argv[2])}pt; }} td:first-child {{ white-space: nowrap; }}"
+    # no line break inside ranges such as 0.66–0.82 (word joiner around the dash)
+    body = [re.sub(r"(?<=\d)–(?=\d)", "\u2060–\u2060", b) for b in body]
 # keep every heading together with the block that follows it (no orphan headings at page bottom)
 grouped, k = [], 0
 while k < len(body):
