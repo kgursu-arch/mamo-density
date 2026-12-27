@@ -42,7 +42,7 @@ It needs `data/csv/` and `outputs/preprocess_log.csv` (in the repo; the full-mam
 
 ## Mass classification project (benign vs malignant crops)
 
-All rules were locked before the test was opened: [`LOCKED_RULES.md`](LOCKED_RULES.md). Task 1 draft report: [`report/mass/task1/report.md`](report/mass/task1/report.md). Needs the crops from the step above in `C:\cbis-ddsm-raw\idc_mass_cc_crops` and the CSVs in `data/csv/`. Run in this order:
+All rules were locked before the test was opened: [`LOCKED_RULES.md`](LOCKED_RULES.md). Draft reports: [Task 1](report/mass/task1/report.md), [Task 2](report/mass/task2/report.md); concept note: [Task 2 stage 1](report/mass/task2/stage1_note.md). Needs the crops from the step above in `C:\cbis-ddsm-raw\idc_mass_cc_crops` and the CSVs in `data/csv/`. Run in this order:
 
 ```powershell
 venv\Scripts\python src\mass\mass_labels.py      # labels, patient-level split
@@ -54,10 +54,16 @@ venv\Scripts\python src\mass\mass_task1.py --split val                   # rehea
 venv\Scripts\python src\mass\mass_task1.py --split test --confirm-test   # official test, once
 venv\Scripts\python src\mass\mass_task1_figs.py  # report figures
 venv\Scripts\python src\report_to_pdf.py report\mass\task1\report.md 8
+venv\Scripts\python src\report_to_pdf.py report\mass\task2\stage1_note.md --compact
+venv\Scripts\python src\mass\mass_task2_cal.py   # Task 2: conformal q from the 84 cal cases
+venv\Scripts\python src\mass\mass_task2.py --split val                   # rehearsal, not a result
+venv\Scripts\python src\mass\mass_task2.py --split test --confirm-test   # MC Dropout, Bayes, conformal; once
+venv\Scripts\python src\mass\mass_task2_figs.py  # report example figure
+venv\Scripts\python src\report_to_pdf.py report\mass\task2\report.md 8 --compact
 venv\Scripts\python -m unittest discover -s tests
 ```
 
-`mass_train.py` and `mass_task1.py` refuse to overwrite the committed outputs. PNGs, features and weights stay in `data/mass/` (git-ignored); results are in `outputs/mass/`.
+`mass_train.py`, `mass_task1.py`, `mass_task2_cal.py` and `mass_task2.py` refuse to overwrite the committed outputs. Task 2 reads the deterministic test predictions from the Task 1 output. PNGs, features and weights stay in `data/mass/` (git-ignored); results are in `outputs/mass/`.
 
 ## Folders
 
