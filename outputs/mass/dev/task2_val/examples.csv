@@ -1,0 +1,4 @@
+example,model,key,patient_id,label,density_group,subtlety,p_clean,entropy_clean,decision_clean,review_entropy_20,cases_with_changed_set,p_blur2,set_clean,set_blur2,abs_change
+a_error_caught_by_review,deterministic,Mass-Training_P_00065_LEFT_CC_1,P_00065,0,low,5,0.5301927022439785,0.6913228723854494,1,1.0,,,,,
+b_confident_error,deterministic,Mass-Training_P_00134_LEFT_CC_1,P_00134,1,high,3,0.13778513568643092,0.4009224012211883,0,0.0,,,,,
+c_conformal_set_changed,deterministic,Mass-Training_P_00068_RIGHT_CC_1,P_00068,1,high,4,0.6958617309209378,0.6143299803011006,1,,51.0,0.1873569325483196,{malign},{benign},0.5085047983726183

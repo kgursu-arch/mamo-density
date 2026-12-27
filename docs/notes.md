@@ -158,6 +158,18 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - **Etkisi:** yalnızca kalan hata oranının ve hata azalmasının güven aralıkları. Nokta değerleri, rastgele aralık ve "rastgeleden iyi" ölçütü etkilenmez.
 - Rapor için diğer notlar: `report/mass/report_notes.md`.
 
+## Görev 2 analiz ayrıntıları (elle yazıldı, 2026-12-27, MC/Bayes/conformal testi çalıştırılmadan önce)
+
+`LOCKED_RULES.md` şu ayrıntıları belirtmiyordu; hepsi testten önce sabitlendi:
+
+- MC Dropout ve Bayes yalnızca hasta başına tek kırpımla (162 vaka) çalıştırılır. Bütün modeller aynı 162 vakada karşılaştırılır.
+- Bootstrap'ta en belirsiz %20 her örneklemde yeniden seçilir (Görev 1 ile aynı); q sabit kalır.
+- Clean + entropi %20 ana karşılaştırması üç modelin her biri için ayrı raporlanır.
+- Belirsizliğin hataları ayırma AUROC'u Görev 2'de de hesaplanır (ikincil).
+- Eşiğe uzaklık, modelin ham ortalama olasılığıyla hesaplanır. Std, 30 tahminin popülasyon standart sapmasıdır (ddof = 0).
+- Rapor örneği (c) için "malign olasılığı en çok değişen", ham olasılıktaki mutlak değişimdir.
+- MC Dropout ortalaması için ikincil q, aynı kuralla ve aynı 84 cal vakasıyla, ana q ile birlikte hesaplandı.
+
 <!-- BEGIN prepare_labels (auto-generated, do not edit) -->
 ## Auto: prepare_labels
 
