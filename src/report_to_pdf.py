@@ -2,6 +2,7 @@ r"""Render report/report.md to report/report.pdf (A4, 11 pt, 2 cm margins) with 
 
 Minimal markdown -> HTML (headings, paragraphs, lists, tables, images, bold/italic/code); no extra packages.
 Run: venv\Scripts\python src\report_to_pdf.py [report.md] [table font, pt]   (default: report/report.md, body size)
+Add --compact for 1.5 cm margins and tighter line and paragraph spacing (same font size).
 """
 import html
 import re
@@ -12,6 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+compact = "--compact" in sys.argv
+if compact:
+    sys.argv.remove("--compact")
 src = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "report" / "report.md"
 pdf = src.with_suffix(".pdf")
 out = Path(tempfile.gettempdir()) / "mamo_report.html"
@@ -77,6 +81,9 @@ if len(sys.argv) > 2:
     css += f" table {{ font-size: {float(sys.argv[2])}pt; }} td:first-child {{ white-space: nowrap; }}"
     # no line break inside ranges such as 0.66–0.82 (word joiner around the dash)
     body = [re.sub(r"(?<=\d)–(?=\d)", "\u2060–\u2060", b) for b in body]
+if compact:
+    css += (" @page { margin: 1.5cm; } body { line-height: 1.2; } p, ul, ol { margin: 2pt 0; }"
+            " h2 { margin: 6pt 0 2pt; } img { max-width: 90%; display: block; margin: 0 auto; }")
 # keep every heading together with the block that follows it (no orphan headings at page bottom)
 grouped, k = [], 0
 while k < len(body):
