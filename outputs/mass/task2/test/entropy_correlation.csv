@@ -1,0 +1,7 @@
+condition,model_a,model_b,spearman_entropy
+clean,mc_dropout,deterministic,0.9917297169897863
+clean,bayes,deterministic,0.7027948193592365
+clean,bayes,mc_dropout,0.6994810609107756
+blur2,mc_dropout,deterministic,0.9889042721798122
+blur2,bayes,deterministic,0.48074195446828144
+blur2,bayes,mc_dropout,0.49893657709075157
