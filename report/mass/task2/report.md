@@ -1,6 +1,6 @@
 # Görev 2: Belirsizlik yöntemleri zor vakaları ayırabiliyor mu?
 
-Kaan Gürsu · ITU–ACU Mamo Akademik · TASLAK
+Kaan Gürsu · ITU–ACU Mamo Akademik
 
 **Hangi yöntem zor vakaları daha iyi ayırdı?** İncelemeden sonra kalan hata ve kaçan malign sayısı açısından yöntemler arasında fark gösteremedik; görüntü bozulduğunda bir avantajın sürdüğünü de gösteremedik. En belirsiz %20 (32 vaka) incelemeye bırakıldığında temiz testte yalnızca MC Dropout rastgele ayırmadan iyi çıktı: hata 0.383'ten 0.300'e indi, rastgele aralık 0.346–0.423. Ancak yakaladığı 23 hatanın hepsi yanlış alarmdı, kaçan malign sayısı azalmadı (13 → 13) ve kalan hata deterministik modelinkinden (0.292) düşük değildi. Bir ara ölçütte ise fark var: entropinin hataları ayırma AUROC'u MC Dropout'ta deterministikten yüksek (0.691'e karşı 0.607; fark 0.084, %95 güven aralığı (GA) 0.009 ile 0.162). Ancak bu ölçüt, MC Dropout'un düşük karar eşiğinin ürettiği hatalara dayanıyor ve kalan hataya yansımıyor (bölüm 3).
 

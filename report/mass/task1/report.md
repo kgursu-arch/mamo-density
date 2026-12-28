@@ -1,6 +1,6 @@
 # Görev 1: Bozuk görüntüde kitle sınıflandırma ve insan incelemesi
 
-Kaan Gürsu · ITU–ACU Mamo Akademik · TASLAK
+Kaan Gürsu · ITU–ACU Mamo Akademik
 
 **Model gerçekten zor vakaları mı seçiyor?** Temiz görüntülerde bunu gösteremedik. En belirsiz %20 (35 vaka) incelemeye bırakıldığında kalan vakalardaki hata oranı 0.322'den 0.289'a indi. Aynı sayıda vakayı rastgele ayırınca aralık 0.289–0.352 oldu. Sonucumuz bu aralığın alt sınırına tam eşit, altında değil; önceden koyduğumuz ölçüte göre "rastgeleden iyi" diyemiyoruz. Bu, fayda olmadığını da kanıtlamaz: azalma 0.033, %95 güven aralığı (GA) −0.011 ile 0.067.
 
