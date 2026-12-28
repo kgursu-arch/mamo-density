@@ -197,6 +197,7 @@ class TestGuards(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("--confirm-test", r.stderr)
 
+    @unittest.skipUnless((ROOT / "data" / "mass" / "checkpoints" / "deterministic.npz").exists(), "model weights not built")
     def test_val_predictions_match_training_output(self):
         """The evaluation path reproduces the logits saved at training time."""
         saved = pd.read_csv(OUT_DIR / "training" / "val_predictions.csv").set_index("key")

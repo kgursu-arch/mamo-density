@@ -50,6 +50,7 @@ class TestSplitFile(unittest.TestCase):
     def setUpClass(cls):
         cls.df = pd.read_csv(mc.SPLIT_CSV)
 
+    @unittest.skipUnless((mc.CSV_DIR / "mass_case_description_train_set.csv").exists(), "data/csv not downloaded")
     def test_reproducible(self):
         pd.testing.assert_frame_equal(self.df, ml.build())
 

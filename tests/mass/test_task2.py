@@ -131,6 +131,7 @@ class TestGuards(unittest.TestCase):
     def test_review_count(self):
         self.assertEqual(an.n_review(162, an.FRACTION), 32)
 
+    @unittest.skipUnless((ROOT / "data" / "mass" / "checkpoints" / "deterministic.npz").exists(), "model weights not built")
     def test_models_match_training_output(self):
         """Loading the saved weights gives the val probabilities stored at training time (all 92 val lesions)."""
         saved = pd.read_csv(OUT_DIR / "training" / "val_predictions.csv")
