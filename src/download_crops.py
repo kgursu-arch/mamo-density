@@ -19,7 +19,7 @@ Masks downloaded in a fallback are deleted with the temp folder. No other change
 Inputs : data/csv/mass_case_description_{train,test}_set.csv, outputs/preprocess_log.csv
 Outputs: <out>/Mass-Training/<key>.dcm, <out>/Mass-Test/<key>.dcm, <out>/manifest.csv,
          outputs/crops_manifest.csv (same table, repo copy), outputs/qc/ (git-ignored previews),
-         docs/notes.md auto section "download_crops"
+         docs/notes.md section "download_crops"
          key = <image folder>_<abnormality id>, e.g. Mass-Training_P_00001_LEFT_CC_1
 Run    : venv\\Scripts\\python src\\download_crops.py --out C:\\cbis-ddsm-raw\\idc_mass_cc_crops
 Re-runnable: files already present with the expected byte size are not downloaded again.

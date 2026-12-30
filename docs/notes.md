@@ -1,6 +1,6 @@
 # Notes (all detail lives here)
 
-Hand-written notes are in Turkish; auto-generated sections (between `<!-- BEGIN/END -->`) are updated by `src/prepare_labels.py`, `src/preprocess.py` and `src/download_crops.py`.
+Hand-written notes are in Turkish; the script output sections (between `<!-- BEGIN/END -->`) hold numbers written by `src/prepare_labels.py`, `src/preprocess.py` and `src/download_crops.py`.
 
 ## Run details (step → outputs)
 
@@ -170,8 +170,8 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Rapor örneği (c) için "malign olasılığı en çok değişen", ham olasılıktaki mutlak değişimdir.
 - MC Dropout ortalaması için ikincil q, aynı kuralla ve aynı 84 cal vakasıyla, ana q ile birlikte hesaplandı.
 
-<!-- BEGIN prepare_labels (auto-generated, do not edit) -->
-## Auto: prepare_labels
+<!-- BEGIN prepare_labels (script output) -->
+## Script output: prepare_labels
 
 - Seed 42, StratifiedGroupKFold(n_splits=5), fold 0 = validation (20.1% of the cleaned official training set).
 - Participant overlap between official train and test: 0 participant(s); 0 train image(s) removed. The official test set was not changed.
@@ -179,8 +179,8 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Exclusions by reason: none
 <!-- END prepare_labels -->
 
-<!-- BEGIN preprocess (auto-generated, do not edit) -->
-## Auto: preprocess
+<!-- BEGIN preprocess (script output) -->
+## Script output: preprocess
 
 - Processed images: 743 / 743 (re-run as download completes).
 - PhotometricInterpretation: MONOCHROME2=743. MONOCHROME1 images are inverted (2^BitsStored-1 - x).
@@ -191,8 +191,8 @@ Bir görüntüde birden çok lezyon olabildiği için satır sayısı > görünt
 - Cache sizes: 224x224 for the CNN (ResNet-18 input). 512x512 for the VLM: Qwen3-VL encodes 32x32-pixel patches as one visual token, so 224 gives only 7x7=49 tokens (too coarse for tissue texture) while 512 gives 16x16=256 tokens, still cheap for a 2B model on 12 GB (512 tokens for a pair). The uniform-gray control image uses the same 512x512 size.
 <!-- END preprocess -->
 
-<!-- BEGIN download_crops (auto-generated, do not edit) -->
-## Auto: download_crops
+<!-- BEGIN download_crops (script output) -->
+## Script output: download_crops
 
 - Source: NCI IDC v25 via idc-index, collection `cbis_ddsm`; lesions = CC rows of the Mass CSVs (train 607, test 177); all matched in IDC.
 - Layout counts (train / test): ayri_seri 46 / 6; tek_seri_cropped 303 / 84; tek_seri_roi 258 / 87.

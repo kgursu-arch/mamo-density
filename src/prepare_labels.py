@@ -2,7 +2,7 @@
 
 Inputs : data/csv/mass_case_description_{train,test}_set.csv
 Outputs: splits/split.csv, outputs/split_counts.csv, outputs/data_flow.csv,
-         outputs/exclusions.csv, docs/notes.md (auto section)
+         outputs/exclusions.csv, docs/notes.md (script output section)
 Run    : venv\\Scripts\\python src\\prepare_labels.py
 """
 from __future__ import annotations
@@ -124,8 +124,8 @@ def process_source(split_name: str) -> tuple[pd.DataFrame, list[dict], dict]:
 
 def update_notes_section(path: Path, name: str, body: str) -> None:
     """Replace only the <!-- BEGIN name --> ... <!-- END name --> block; keep everything else."""
-    begin, end = f"<!-- BEGIN {name} (auto-generated, do not edit) -->", f"<!-- END {name} -->"
-    block = f"{begin}\n## Auto: {name}\n\n{body}\n{end}"
+    begin, end = f"<!-- BEGIN {name} (script output) -->", f"<!-- END {name} -->"
+    block = f"{begin}\n## Script output: {name}\n\n{body}\n{end}"
     text = path.read_text(encoding="utf-8") if path.exists() else "# Data notes\n"
     if begin in text and end in text:
         pre, rest = text.split(begin, 1)
